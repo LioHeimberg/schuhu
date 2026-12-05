@@ -1,0 +1,56 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+  font-family: Outfit; /* set name */
+  src: url(fonts/OutfitVariableFont.ttf); /* url of the font */
+}
+
+:root {
+    --primary-color: #354A3B;
+    --secondary-color: #B9B9A4;
+    --bg-color: #F3EFE4;
+    --accent-color: #DAA533;
+    --details-color: #77675A;
+    --areas-color: #E5DFD1;
+}
+
+body {
+    font-family: Outfit;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+.container {
+  margin: 100px auto;
+  border-radius: 16px;
+  padding: 40px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  background: var(--areas-color);
+  transition: all 0.3s ease;
+}
+
+a:link {
+    color: var(--accent-color);
+}
+
+a:visited {
+    color: var(--accent-color);
+}
+
+a:hover {
+    color: var(--details-color);
+}
+
+a:active {
+    color: var(--primary-color);
+}
