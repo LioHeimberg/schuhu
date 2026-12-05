@@ -1,0 +1,75 @@
+name: Mirror Folder Content to Another Branch
+
+on:
+  push:
+    branches:
+      - main # Der Quell-Branch
+    paths:
+      - 'httpdocs/**' # Der Ordner, dessen Inhalt kopiert werden soll
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      # 1. Quell-Branch auschecken
+      - name: Checkout Source Branch
+        uses: actions/checkout@v4
+        with:
+          path: source-repo
+          fetch-depth: 0
+
+            # 2. Ziel-Branch auschecken (oder erstellen, falls er nicht existiert)
+      - name: Checkout Target Branch
+        uses: actions/checkout@v4
+        with:
+          ref: main # Wir checken erst main aus, um zu prüfen, ob 'build' existiert
+          path: target-repo
+          fetch-depth: 0
+
+      # 3. Inhalt kopieren, Branch prüfen und commiten
+      - name: Copy Content and Commit
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@://github.com"
+          
+          # In das Zielverzeichnis wechseln
+          cd target-repo
+          
+          # Prüfen, ob der Branch 'deploy' auf GitHub existiert. 
+          # Wenn nein, erstellen wir ihn frisch aus einem leeren Zustand (Orphan).
+          if git ls-remote --heads origin deploy | grep -q deploy; then
+            echo "Branch 'deploy' existiert. Wechsle dorthin..."
+            git checkout deploy
+            # Bestehende Dateien löschen (außer .git)
+            rm -rf * 2>/dev/null || true
+          else
+            echo "Branch 'deploy' existiert nicht. Erstelle neuen, leeren Branch..."
+            git checkout --orphan deploy
+            git rm -rf .
+          fi
+          
+          # Zurück ins Hauptverzeichnis des Servers springen
+          cd ..
+          
+          # SICHERHEITS-CHECK: Zeige im Log an, ob der Quellordner wirklich da ist
+          echo "Prüfe Quellordner Inhalt:"
+          ls -la source-repo/httpdocs || echo "WARNUNG: source-repo/mein-ordner wurde nicht gefunden!"
+          
+          # Inhalt kopieren
+          cp -r source-repo/httpdocs/. target-repo/
+          
+          # Wieder in das Zielverzeichnis wechseln zum Pushen
+          cd target-repo
+          
+          # Änderungen hinzufügen und pushen
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Keine Änderungen festgestellt."
+          else
+            git commit -m "Automated deploy process"
+            git push origin deploy
+          fi
