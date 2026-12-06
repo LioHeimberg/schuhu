@@ -22,54 +22,74 @@ jobs:
           path: source-repo
           fetch-depth: 0
 
-            # 2. Ziel-Branch auschecken (oder erstellen, falls er nicht existiert)
+      # 2. Ziel-Branch auschecken
       - name: Checkout Target Branch
         uses: actions/checkout@v4
         with:
-          ref: main # Wir checken erst main aus, um zu prüfen, ob 'build' existiert
+          ref: main
           path: target-repo
           fetch-depth: 0
 
-      # 3. Inhalt kopieren, Branch prüfen und commiten
-      - name: Copy Content and Commit
+      # 3. Inhalt kopieren, Cache Busting anwenden und commiten
+      - name: Copy Content, Bust Cache, and Commit
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@://github.com"
+          git config --global user.email "github-actions[bot]@https://github.com"
           
-          # In das Zielverzeichnis wechseln
           cd target-repo
           
-          # Prüfen, ob der Branch 'deploy' auf GitHub existiert. 
-          # Wenn nein, erstellen wir ihn frisch aus einem leeren Zustand (Orphan).
+          # Prüfen, ob der Branch 'deploy' auf GitHub existiert
           if git ls-remote --heads origin deploy | grep -q deploy; then
             echo "Branch 'deploy' existiert. Wechsle dorthin..."
             git checkout deploy
-            # Bestehende Dateien löschen (außer .git)
-            rm -rf * 2>/dev/null || true
+            # Bestehende Dateien und versteckte Dateien (.htaccess) löschen, aber .git behalten
+            find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
           else
             echo "Branch 'deploy' existiert nicht. Erstelle neuen, leeren Branch..."
             git checkout --orphan deploy
             git rm -rf .
           fi
           
-          # Zurück ins Hauptverzeichnis des Servers springen
           cd ..
           
-          # SICHERHEITS-CHECK: Zeige im Log an, ob der Quellordner wirklich da ist
-          echo "Prüfe Quellordner Inhalt:"
-          ls -la source-repo/httpdocs || echo "WARNUNG: source-repo/mein-ordner wurde nicht gefunden!"
+          # Sicherheits-Check
+          if [ ! -d "source-repo/httpdocs" ]; then
+            echo "FEHLER: source-repo/httpdocs wurde nicht gefunden!"
+            exit 1
+          fi
           
-          # Inhalt kopieren
+          # Inhalt kopieren (inkl. versteckter Dateien wie .htaccess)
           cp -r source-repo/httpdocs/. target-repo/
           
-          # Wieder in das Zielverzeichnis wechseln zum Pushen
           cd target-repo
+          
+          # --- CACHE BUSTING (Content Hashing) ---
+          echo "Starte Cache Busting für CSS und JS..."
+          find . -type f \( -name "*.css" -o -name "*.js" \) ! -path "./.git/*" | while read -r file; do
+            # 8-stelligen MD5-Hash des Dateiinhalts berechnen
+            hash=$(md5sum "$file" | cut -c1-8)
+            
+            dir=$(dirname "$file")
+            base=$(basename "$file")
+            name="${base%.*}"
+            ext="${base##*.}"
+            new_base="${name}.${hash}.${ext}"
+            
+            # Datei umbenennen (z.B. app.min.js -> app.min.a1b2c3d4.js)
+            mv "$file" "$dir/$new_base"
+            echo "Umbenannt: $base -> $new_base"
+            
+            # Verweise in allen HTML- und PHP-Dateien ersetzen
+            # Achtet auf Anführungszeichen oder Slashes davor, damit nicht versehentlich Teilwörter ersetzt werden
+            find . -type f \( -name "*.html" -o -name "*.php" \) ! -path "./.git/*" -exec sed -i -E "s|([\"'/])${base}([\"'\?])|\1${new_base}\2|g" {} +
+          done
+          # --- ENDE CACHE BUSTING ---
           
           # Änderungen hinzufügen und pushen
           git add -A
           if git diff --staged --quiet; then
             echo "Keine Änderungen festgestellt."
           else
-            git commit -m "Automated deploy process"
+            git commit -m "Automated deploy with cache busting"
             git push origin deploy
           fi
