@@ -26,7 +26,7 @@ jobs:
             const fs = require("fs");
             
             // Find the hashed file (adjust the directory path if needed, e.g., "dist/main.*.js")
-            const files = fs.globSync("**assets/js/main.*.js");
+            const files = fs.globSync("assets/js/main.*.js");
             if (files.length === 0) {
               console.error("Could not find main.[hash].js");
               process.exit(1);
