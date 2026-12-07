@@ -7,12 +7,12 @@ on:
     paths:
       - 'httpdocs/**' # Der Ordner, dessen Inhalt kopiert werden soll
 
+permissions:
+  contents: write
+
 jobs:
   mirror:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
 
     steps:
       # 1. Quell-Branch auschecken
@@ -129,13 +129,16 @@ jobs:
       - name: Zip deploy branch
         if: steps.js_vars.outputs.is_release == 'true' && steps.js_vars.outputs.version != ''
         run: |
-          git archive --format=zip --output="deploy-${{ steps.js_vars.outputs.version }}.zip" HEAD
+          SAFE_VERSION=$(echo "${{ steps.js_vars.outputs.version }}" | tr -d ' ')
+          echo "safe_version=$SAFE_VERSION" >> $GITHUB_OUTPUT
+          git archive --format=zip --output="deploy-${SAFE_VERSION}.zip" HEAD
+        id: zip_step
 
       - name: Create GitHub Release
         if: steps.js_vars.outputs.is_release == 'true' && steps.js_vars.outputs.version != ''
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.js_vars.outputs.version }}
+          tag_name: v${{ steps.zip_step.outputs.safe_version }}
           name: SCHUHU - Version ${{ steps.js_vars.outputs.version }}
           target_commitish: deploy
-          files: deploy-${{ steps.js_vars.outputs.version }}.zip
+          files: deploy-${{ steps.zip_step.outputs.safe_version }}.zip
