@@ -1,3 +1,3 @@
 const API_BASE_URL = '/api';
 const BUILD_VERSION = '0.0.1 - ALPHA';
-const IS_BUILD_RELEASE = true;
+const IS_BUILD_RELEASE = false;

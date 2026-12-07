@@ -1,9 +1,10 @@
 name: Conditional Release from Deploy Branch
 
 on:
-  push:
-    branches:
-      - deploy
+  workflow_run:
+    workflows: ["Mirror Folder Content to Another Branch"]
+    types:
+      - completed
 
 permissions:
   contents: write
