@@ -15,7 +15,7 @@
 
 <div align="center">
     <img src="https://img.shields.io/github/last-commit/LioHeimberg/schuhu?style=for-the-badge&color=B9B9A4" target="_blank" />
-    <img src="https://img.shields.io/github/actions/workflow/status/lioheimberg/schuhu/mirror-folder.yml?style=for-the-badge&color=F3EFE4" target="_blank" />
+    <img src="https://img.shields.io/github/v/release/LioHeimberg/schuhu?style=for-the-badge&color=F3EFE4" target="_blank" />
   <a href="https://schuhu.liolp.ch" target="_blank">
     <img src="https://img.shields.io/badge/SCHUHU SITE-354A3B?style=for-the-badge&logo=codementor&logoColor=black" target="_blank" />
   </a>
