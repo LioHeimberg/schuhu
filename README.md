@@ -1,6 +1,4 @@
-<h1 align="center">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Archivo+Black&size=38&pause=1000&color=354A3B&center=true&width=500&height=70&lines=SCHUHU;Your+School+Companion" alt="SCHUHU" />
-</h1>
+![SCHUHU Banner](httpdocs/assets/img/branding/schuhu-banner.png)
 
 # SCHUHU
 
