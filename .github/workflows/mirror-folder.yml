@@ -171,6 +171,6 @@ jobs:
           name: SCHUHU - Version ${{ steps.js_vars.outputs.version }}
           target_commitish: deploy
           body: |
-            ## Änderungen in dieser Version
+            ## Changes in this Version
             ${{ steps.changelog.outputs.notes }}
           files: deploy-${{ steps.zip_step.outputs.safe_version }}.zip
