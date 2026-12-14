@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+  font-family: Outfit; /* set name */
+  src: url(fonts/OutfitVariableFont.ttf); /* url of the font */
+}
+
+:root {
+    --primary-color: #354A3B;
+    --secondary-color: #B9B9A4;
+    --bg-color: #F3EFE4;
+    --accent-color: #DAA533;
+    --details-color: #77675A;
+    --areas-color: #E5DFD1;
+}
+
+body {
+    font-family: Outfit;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+.container {
+  margin: 100px auto;
+  border-radius: 16px;
+  padding: 40px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  background: var(--areas-color);
+  transition: all 0.3s ease;
+}
+
+a:link {
+    color: var(--accent-color);
+}
+
+a:visited {
+    color: var(--accent-color);
+}
+
+a:hover {
+    color: var(--details-color);
+}
+
+a:active {
+    color: var(--primary-color);
+}
+
+.bg-wrapper {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.icon-grid {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+    transform: rotate(-25deg);
+}
+
+.icon-row {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    font-size: 2.25rem;
+    color: rgba(255, 255, 255, 0.06);
+}
+
+.icon-row:nth-child(even) {
+    transform: translateX(-2.5rem);
+}
+
+.icon-row-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: var(--secondary-color);
+
+    -webkit-mask: var(--icon-url) no-repeat center / contain;
+    mask: var(--icon-url) no-repeat center / contain;
+}
+
+/* container: one per screen position, created by the script */
+.toast-container {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: min(392px, 100%);
+  padding: 16px;
+  pointer-events: none;
+}
+.toast-container[data-position^="t"] { top: 0; }
+.toast-container[data-position^="b"] { bottom: 0; flex-direction: column-reverse; }
+.toast-container[data-position$="r"] { right: 0; }
+.toast-container[data-position$="l"] { left: 0; }
+.toast-container[data-position$="c"] { left: 50%; transform: translateX(-50%); }
+
+/* slide in from the nearest edge */
+.toast-container[data-position$="r"] { --toast-from: translateX(110%); }
+.toast-container[data-position$="l"] { --toast-from: translateX(-110%); }
+.toast-container[data-position="tc"] { --toast-from: translateY(-120%); }
+.toast-container[data-position="bc"] { --toast-from: translateY(120%); }
+
+.toast {
+  --toast-accent: #3b82f6;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 16px;
+  background: #e5dfd1;
+  color: #354a3b;
+  border: 2px solid var(--toast-accent);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  pointer-events: auto;
+  animation: toast-in 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+.toast.is-leaving { animation: toast-out 0.3s ease forwards; }
+
+.toast-success { --toast-accent: #354a3b; }
+.toast-error { --toast-accent: #daa533; }
+.toast-warning { --toast-accent: #daa533; }
+.toast-info { --toast-accent: #354a3b; }
+
+.toast-icon {
+  display: flex;
+  flex: none;
+  margin-top: 1px;
+  color: var(--toast-accent);
+}
+.toast-icon svg { display: block; width: 20px; height: 20px; }
+
+.toast-body { flex: 1; min-width: 0; }
+/* inherit, so a site-wide p or strong colour can't change the toast text */
+.toast-title { display: block; font-weight: 700; color: inherit; }
+.toast-message { margin: 2px 0 0; font: inherit; color: inherit; opacity: 0.9; overflow-wrap: anywhere; }
+
+.toast-close {
+  flex: none;
+  margin: -4px -6px 0 auto;
+  padding: 2px 6px;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.toast-close:hover { opacity: 1; }
+.toast-close:focus-visible { opacity: 1; outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* the progress bar is also the timer: the toast closes when it runs out */
+.toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--toast-accent);
+  opacity: 0.35;
+  transform-origin: left;
+  animation: toast-progress var(--toast-duration, 4s) linear forwards;
+}
+.toast.is-sticky .toast-progress { display: none; }
+.toast:hover .toast-progress,
+.toast:focus-within .toast-progress { animation-play-state: paused; }
+
+@keyframes toast-in { from { opacity: 0; transform: var(--toast-from); } }
+@keyframes toast-out { to { opacity: 0; transform: var(--toast-from); } }
+@keyframes toast-progress { to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.is-leaving { animation-duration: 1ms; }
+}

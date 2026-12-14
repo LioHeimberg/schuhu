@@ -1,3 +1,12 @@
+<?php
+    require_once __DIR__ . '/api/auth.php';
+
+    if (!isAuthenticatet()) {
+        header('Location: /login');
+        exit;
+    }
+?>
+
 <!doctype html>
 <html>
 <head>
@@ -8,17 +17,17 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - SOON TO BE!</title>
-    <link rel="stylesheet" href="assets/css/styles.c7ea95af.css">
+    <link rel="stylesheet" href="../assets/css/styles.7b8e22dd.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
     <!-- FAVICONS -->
-    <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
-    <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="..//assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="..//assets/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="..//assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="..//assets/favicon/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="SCHUHU" />
-    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+    <link rel="manifest" href="..//assets/favicon/site.webmanifest" />
 
     <!-- HTML Tags -->
     <meta name="description" content="SCHUHU - SOON TO BE">
@@ -43,7 +52,7 @@
         <div class="icon-grid" id="iconGrid"></div>
     </div>
     <div class="container">
-        <img src="assets/img/branding/schuhu_text.svg" width="250"/>
+        <img src="../assets/img/branding/schuhu_text.svg" width="250"/>
         <h2>In Arbeit</h2>
         <h3>Hallo <strong id="userFullName"></strong></h3>
         <p>Diese Seite ist im Moment noch in Arbeit.</p>
@@ -51,6 +60,6 @@
         <p>IVE-Projekt <strong>2026</strong></p>
         <a href="https://lio.familieheimberg.ch">Lio Heimberg</a>
     </div>
-    <script type="module" src="assets/js/main.fb046ff9.js"></script>
+    <script type="module" src="../assets/js/main.fb046ff9.js"></script>
 </body>
 </html>
