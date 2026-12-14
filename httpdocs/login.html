@@ -85,12 +85,12 @@
             <div id="loginStep">
                 <div class="input-group">
                     <label>E-Mail</label>
-                    <input type="email" id="loginEmail" placeholder="name@example.com" required="">
+                    <input type="email" id="loginMail" placeholder="name@example.com" required="">
                 </div>
                 
                 <div class="input-group">
                     <label>Passwort</label>
-                    <input type="password" id="loginPass" placeholder="Super geheimes Passwort." required="">
+                    <input type="password" id="loginPassword" placeholder="Super geheimes Passwort." required="">
                     <a href="reset-password" class="forgot-password" id="forgotLink">Shit, Passwort vergessen!  </a>
                 </div>
                 <button type="submit" class="btn-submit" id="submitBtn">Anmelden</button>
@@ -109,6 +109,51 @@
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
+        });
+    </script>
+    <script type="module">
+        import { API_BASE_URL } from './assets/js/config.js';
+        import { toast } from './assets/js/toasts.js';
+
+        document.getElementById('authForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginMail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        act: 'login',
+                        email,
+                        password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    toast.show('success', 'Erfolg!', 'Du bist angemeldet!');
+
+                    window.location.href = 'dashboard';
+
+                } else {
+                    toast.show(
+                        'error',
+                        'Fehler',
+                        result.message || 'Falsche Anmeldedaten.'
+                    );
+                }
+
+            } catch (error) {
+                console.error(error);
+                toast.show('error', 'Netzwerkfehler', 'Server konnte nicht erreicht werden.');
+            }
         });
     </script>
 </body>
