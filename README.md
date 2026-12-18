@@ -18,6 +18,8 @@
     <img src="https://img.shields.io/github/v/release/LioHeimberg/schuhu?style=for-the-badge&color=F3EFE4" target="_blank" />
   <a href="https://schuhu.liolp.ch" target="_blank">
     <img src="https://img.shields.io/badge/SCHUHU SITE-354A3B?style=for-the-badge&logo=codementor&logoColor=black" target="_blank" />
+  <a href="https://isvibecoded.com/LioHeimberg/schuhu" target="_blank">
+    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fisvibecoded.com%2Fapi%2Fanalyze%3Frepo%3DLioHeimberg%2Fschuhu&query=score&style=for-the-badge&label=Vibe%20Score&color=%23354A3B" target="_blank" />
   </a>
 </div>
 <div align="center">

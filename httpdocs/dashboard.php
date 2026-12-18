@@ -54,9 +54,9 @@
     <div class="container">
         <img src="../assets/img/branding/schuhu_text.svg" width="250"/>
         <h2>In Arbeit</h2>
-        <h3>Hallo <strong id="userFullName"></strong></h3>
+        <h3>Hallo <strong id="userFirstName"></strong>!</h3>
         <p>Diese Seite ist im Moment noch in Arbeit.</p>
-        <br>
+        <button class="btn-secondary" id="logoutBtn">Abmelden</button>
         <p>IVE-Projekt <strong>2026</strong></p>
         <a href="https://lio.familieheimberg.ch">Lio Heimberg</a>
     </div>
