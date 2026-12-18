@@ -13,6 +13,8 @@ permissions:
 jobs:
   mirror:
     runs-on: ubuntu-latest
+    outputs:
+      deploy_sha: ${{ steps.commit_step.outputs.sha }}
 
     steps:
       # 1. Quell-Branch auschecken
@@ -32,6 +34,7 @@ jobs:
 
       # 3. Inhalt kopieren, Cache Busting anwenden und commiten
       - name: Copy Content, Bust Cache, and Commit
+        id: commit_step
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@https://github.com"
@@ -81,7 +84,7 @@ jobs:
             
             # Verweise in allen HTML- und PHP-Dateien ersetzen
             # Achtet auf Anführungszeichen oder Slashes davor, damit nicht versehentlich Teilwörter ersetzt werden
-            find . -type f \( -name "*.html" -o -name "*.php" \) ! -path "./.git/*" -exec sed -i -E "s|([\"'/])${base}([\"'\?])|\1${new_base}\2|g" {} +
+            find . -type f \( -name "*.html" -o -name "*.php" -o -name "*.js" \) ! -path "./.git/*" -exec sed -i -E "s|([\"'/])${base}([\"'\?])|\1${new_base}\2|g" {} +
           done
           # --- ENDE CACHE BUSTING ---
           
@@ -100,7 +103,7 @@ jobs:
       - name: Checkout deploy branch
         uses: actions/checkout@v4
         with:
-          ref: deploy
+          ref: ${{ needs.mirror.outputs.deploy_sha }}
 
       - name: Read JS config variables
         id: js_vars
@@ -169,7 +172,7 @@ jobs:
         with:
           tag_name: v${{ steps.zip_step.outputs.safe_version }}
           name: SCHUHU - Version ${{ steps.js_vars.outputs.version }}
-          target_commitish: deploy
+          target_commitish: ${{ needs.mirror.outputs.deploy_sha }}
           body: |
             ## Changes in this Version
             ${{ steps.changelog.outputs.notes }}
