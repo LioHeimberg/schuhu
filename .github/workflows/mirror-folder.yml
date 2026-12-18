@@ -125,9 +125,9 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const files = fs.globSync("**/main*.js");
+            const files = fs.globSync("**/config*.js");
             if (files.length === 0) {
-              console.error("Could not find main.[hash].js. Files in workspace:", fs.readdirSync(".", { recursive: true }));
+              console.error("Could not find config.[hash].js. Files in workspace:", fs.readdirSync(".", { recursive: true }));
               process.exit(1);
             }
             // Pick the one in assets/js if multiple exist
