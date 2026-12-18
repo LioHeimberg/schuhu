@@ -66,6 +66,30 @@ function getAuthenticatedSession(): ?array {
     return $session ?: null;
 }
 
+function getUserInfos(): ?array {
+    $token = $_COOKIE[AUTH_COOKIE] ?? '';
+
+    if (!is_string($token) || $token === '') {
+        return null;
+    }
+
+    $pdo = getPDO();
+
+    $stmt = $pdo->prepare(
+        'SELECT u.first_name, u.last_name, u.username, u.email
+         FROM sessions s
+         JOIN users u ON s.user_id = u.id
+         WHERE s.token = ?
+           AND s.expires_at > NOW()
+    ');
+
+    $stmt->execute([$token]);
+
+    $session = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $session ?: null;
+}
+
 function isAuthenticatet(): bool {
     return getAuthenticatedSession() !== null;
 }
@@ -138,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $password = $input['password'];
 
             $stmt = $pdo->prepare(
-                'SELECT id, email, password_hash, role, first_name, last_name
+                'SELECT id, email, password_hash, role, first_name, last_name, username
                  FROM users
                  WHERE email = ?'
             );

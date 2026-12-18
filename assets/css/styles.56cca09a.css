@@ -199,3 +199,23 @@ a:active {
   .toast,
   .toast.is-leaving { animation-duration: 1ms; }
 }
+
+.btn-secondary {
+    width: 50%;
+    padding: 0.75rem;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 0.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+    background: var(--secondary-color);
+    transform: scale(1.03);
+}

@@ -1,4 +1,6 @@
 import { BUILD_VERSION } from './config.js';
+import { API_BASE_URL } from './config.js';
+import { toast } from './toasts.js';
 
 const versionTags = document.querySelectorAll('[id="version-tag"]');
 
@@ -14,7 +16,6 @@ const icons = [
 
 function buildBackground() {
     grid.innerHTML = '';
-    // Calculate enough rows and columns to cover oversized container
     const rows = Math.ceil((window.innerHeight * 2) / 70);
     const cols = Math.ceil((window.innerWidth * 2) / 70);
 
@@ -36,4 +37,38 @@ function buildBackground() {
 }
 
 buildBackground();
-window.addEventListener('resize', buildBackground); 
+window.addEventListener('resize', buildBackground);
+
+
+const response = await fetch('/api/me');
+const userData = await response.json();
+
+const userFirstNameTags = document.querySelectorAll('[id="userFirstName"]');
+userFirstNameTags.forEach(tag => {
+    tag.innerText = userData.first_name
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async function(e) {
+    e.preventDefault();
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/auth`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                act: 'logout'
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            window.location.href = '../login';
+        }
+    } catch (error) {
+        console.error('Logout failed:', error);
+    }
+});
