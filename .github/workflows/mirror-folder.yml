@@ -103,24 +103,41 @@ jobs:
       - name: Checkout deploy branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ needs.mirror.outputs.deploy_sha }}
+          ref: deploy
+
+      - name: Ensure latest deploy commit is checked out
+        run: |
+          EXPECTED_SHA="${{ needs.mirror.outputs.deploy_sha }}"
+          for i in {1..10}; do
+            CURRENT_SHA=$(git rev-parse HEAD)
+            if [ "$CURRENT_SHA" = "$EXPECTED_SHA" ] || [ -z "$EXPECTED_SHA" ]; then
+              echo "Checked out expected commit: $CURRENT_SHA"
+              break
+            fi
+            echo "Waiting for GitHub to propagate $EXPECTED_SHA (currently $CURRENT_SHA)..."
+            sleep 2
+            git fetch origin deploy
+            git reset --hard origin/deploy
+          done
 
       - name: Read JS config variables
         id: js_vars
         run: |
           node -e '
             const fs = require("fs");
-            const files = fs.globSync("assets/js/main.*.js");
+            const files = fs.globSync("**/main*.js");
             if (files.length === 0) {
-              console.error("Could not find assets/js/main.[hash].js");
+              console.error("Could not find main.[hash].js. Files in workspace:", fs.readdirSync(".", { recursive: true }));
               process.exit(1);
             }
-            const content = fs.readFileSync(files[0], "utf8");
+            // Pick the one in assets/js if multiple exist
+            const targetFile = files.find(f => f.includes("assets/js/")) || files[0];
+            const content = fs.readFileSync(targetFile, "utf8");
             const isRelease = /IS_BUILD_RELEASE\s*[:=]\s*(true|!0)\b/.test(content);
             const versionMatch = content.match(/BUILD_VERSION\s*[:=]\s*[\x27"]([^\x27"]+)[\x27"]/);
             const version = versionMatch ? versionMatch[1] : "";
             
-            console.log(`Found file: ${files[0]} | Release: ${isRelease} | Version: ${version}`);
+            console.log(`Found file: ${targetFile} | Release: ${isRelease} | Version: ${version}`);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `is_release=${isRelease}\n`);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\n`);
           '
