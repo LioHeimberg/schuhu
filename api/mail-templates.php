@@ -1,6 +1,6 @@
 <?php
 
-function mailVerifyCode (int $code, string $mail) {
+function mailVerifyCode (int $code, string $email) {
     $subject = "SCHUHU - Verifizierungscode";
     $htmlBody = "<!DOCTYPE html>
 <html lang='de'>
