@@ -104,7 +104,7 @@
                 </div>
                 <div class="input-group">
                     <label>Benutzername</label>
-                    <input type="text" id="regUsername" placeholder="hans_meier" required="" disabled>
+                    <input type="text" id="regUsername" placeholder="su.hansmeier#123456" required="" disabled>
                 </div>
                 <script>
                     const firstNameInput = document.getElementById('regFirstName');
@@ -117,7 +117,7 @@
                         if (first && last) {
                         usernameInput.value = `su.${first}${last}#` + Math.floor(100000 + Math.random() * 900000);
                         } else {
-                        usernameInput.value = first || last;
+                        usernameInput.value = `su.${first || last}#` + Math.floor(100000 + Math.random() * 900000);
                         }
                     }
                     firstNameInput.addEventListener('input', updateUsername);
@@ -133,6 +133,60 @@
                     <input type="password" id="regPassword" placeholder="Super geheimes Passwort." required="">
                 </div>
                 <button type="submit" class="btn-submit" id="submitBtn">Code senden</button>
+            </div>
+            <div id="codeStep" style="display: none;">
+                <div class="input-group">
+                    <label for="otp">Verifikations code</label>
+                <div class="otp-wrapper">
+                <input
+                    id="otp"
+                    class="otp-real-input"
+                    name="code"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                />
+                <div class="otp-slots" aria-hidden="true">
+                    <div class="otp-slot"></div>
+                    <div class="otp-slot"></div>
+                    <div class="otp-slot"></div>
+                    <div class="otp-slot"></div>
+                    <div class="otp-slot"></div>
+                    <div class="otp-slot"></div>
+                </div>
+                </div>
+                <p id="otp-error" class="otp-error" role="alert"></p>
+                </div>
+                <button type="submit" class="btn-submit">Code Prüfen</button>
+                <script>
+                    const input = document.getElementById('otp');
+                    const slots = document.querySelectorAll('.otp-slot');
+                    const errorEl = document.getElementById('otp-error');
+
+                    function syncSlots() {
+                    const digits = input.value.replace(/\D/g, '').slice(0, 6);
+                    input.value = digits;
+
+                    slots.forEach((slot, i) => {
+                        slot.textContent = digits[i] || '';
+                        slot.classList.toggle('is-active', i === Math.min(digits.length, 5));
+                    });
+                    }
+                    input.addEventListener('invalid', (e) => {
+                    e.preventDefault();
+                    if (errorEl) errorEl.textContent = 'Enter all 6 digits.';
+                    slots.forEach((slot) => slot.classList.add('is-error'));
+                    });
+
+                    input.addEventListener('input', () => {
+                    if (errorEl) errorEl.textContent = '';
+                    slots.forEach((slot) => slot.classList.remove('is-error'));
+                    syncSlots();
+                    });
+                    input.addEventListener('focus', syncSlots);
+                </script>
             </div>
         </form>
         
@@ -154,46 +208,107 @@
         import { API_BASE_URL } from './assets/js/config.js';
         import { toast } from './assets/js/toasts.js';
 
-        document.getElementById('authForm').addEventListener('submit', async function(e) {
+        document.getElementById('regForm').addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            const email = document.getElementById('loginMail').value.trim();
-            const password = document.getElementById('loginPassword').value;
+            const isCodeStep = document.getElementById('codeStep').style.display !== 'none';
+            if (isCodeStep) {
+                const email = document.getElementById('regMail').value.trim();
+                const first_name = document.getElementById('regFirstName').value.trim();
+                const last_name = document.getElementById('regLastName').value.trim();
+                const username = document.getElementById('regUsername').value.trim();
+                const password = document.getElementById('regPassword').value.trim();
+                const code = document.getElementById('otp').value.trim();
 
-            try {
-                const response = await fetch(`${API_BASE_URL}/auth`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    credentials: 'include',
-                    body: JSON.stringify({
-                        act: 'login',
-                        email,
-                        password
-                    })
-                });
+                try {
+                    const response = await fetch(`${API_BASE_URL}/auth`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            act: 'checkAndRegister',
+                            email,
+                            first_name,
+                            last_name,
+                            username,
+                            password,
+                            code
+                        })
+                    });
 
-                const result = await response.json();
+                    const result = await response.json();
 
-                if (result.success) {
-                    toast.show('success', 'Erfolg!', 'Du bist angemeldet!');
+                    if (result.success) {
+                        toast.show('success', 'Erfolg!', result.message || 'Keine Probleme!');
+                        const sleep = ms => new Promise(resolve => {
+                            setTimeout(
+                                () => {resolve()},
+                                ms
+                            );
+                        });
+                        sleep(2000).then(() => window.location.href = 'login');
 
-                    window.location.href = 'dashboard';
+                    } else {
+                        toast.show(
+                            'error',
+                            'Fehler',
+                            result.message || 'Fehler.'
+                        );
+                    }
 
-                } else {
-                    toast.show(
-                        'error',
-                        'Fehler',
-                        result.message || 'Falsche Anmeldedaten.'
-                    );
+                } catch (error) {
+                    console.error(error);
+                    toast.show('error', 'Netzwerkfehler', 'Server konnte nicht erreicht werden.');
                 }
+            } else {
 
-            } catch (error) {
-                console.error(error);
-                toast.show('error', 'Netzwerkfehler', 'Server konnte nicht erreicht werden.');
-            }
-        });
+                    const email = document.getElementById('regMail').value.trim();
+
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/auth`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            credentials: 'include',
+                            body: JSON.stringify({
+                                act: 'sendCode',
+                                email
+                            })
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            toast.show('success', 'Erfolg!', result.message || 'Keine Probleme!');
+
+                            //window.location.href = 'dashboard';
+                            document.querySelectorAll('#regStep input').forEach(input => {
+                                input.required = false;
+                            });
+
+                            document.getElementById('regStep').style.display = 'none';
+                            document.getElementById('codeStep').style.display = 'block';
+
+                            document.getElementById('otp').required = true;
+                            document.getElementById('otp').focus();
+
+                        } else {
+                            toast.show(
+                                'error',
+                                'Fehler',
+                                result.message || 'Fehler.'
+                            );
+                        }
+
+                    } catch (error) {
+                        console.error(error);
+                        toast.show('error', 'Netzwerkfehler', 'Server konnte nicht erreicht werden.');
+                    }
+                };
+            });
     </script>
 </body>
 </html>

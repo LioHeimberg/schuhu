@@ -61,7 +61,6 @@
 
         function buildBackground() {
             grid.innerHTML = '';
-            // Calculate enough rows and columns to cover oversized container
             const rows = Math.ceil((window.innerHeight * 2) / 70);
             const cols = Math.ceil((window.innerWidth * 2) / 70);
 

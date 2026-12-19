@@ -19,11 +19,10 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE TABLE IF NOT EXISTS 2facodes (
-    user VARCHAR(255),
-    domain VARCHAR(255),
+    email VARCHAR(255),
     code VARCHAR(10),
     validuntil DATETIME NOT NULL,
-    PRIMARY KEY (user, domain, code)
+    PRIMARY KEY (domain, code)
 );
 
 CREATE TABLE IF NOT EXISTS tokens (

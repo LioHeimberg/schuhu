@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/mail-templates.php';
 
 const AUTH_COOKIE = 'schuhu-token';
 const AUTH_LIFETIME = 21600;
+const CODE_LIFETIME = 300;
 
 function getPDO(): PDO {
     global $pdo;
@@ -219,6 +221,165 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             authResponse(200, [
                 'success' => true,
                 'message' => 'Logout successful'
+            ]);
+        }
+
+        if ($input['act'] === 'sendCode') {
+
+            if (
+                !isset($input['email']) ||
+                !is_string($input['email'])
+            ) {
+                authResponse(400, [
+                    'success' => false,
+                    'message' => 'Email is required'
+                ]);
+            }
+
+            $email = trim($input['email']);
+
+            $filePath = __DIR__ . '/disposable_email_blocklist.conf';
+            if (file_exists($filePath)) {
+                $blockedDomains = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            } else {
+                authResponse(500, [
+                    'success' => false,
+                    'message' => "blocklist couldn't be loaded"
+                ]);
+            }
+
+            $blockedDomains = array_filter(
+                array_map('trim', array_map('strtolower', $blockedDomains)),
+                fn($line) => $line !== '' && !str_starts_with($line, '#')
+            );
+
+            $domain = strtolower(substr(strrchr($email, "@"), 1));
+
+            if (in_array($domain, $blockedDomains, true)) {
+                authResponse(406, [
+                    'success' => false,
+                    'message' => "Bitte verwende keine Temporären email adressen."
+                ]);
+            }
+
+            $stmt = $pdo->prepare(
+                'SELECT email
+                 FROM users
+                 WHERE email = ?'
+            );
+
+            $stmt->execute([$email]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($user) {
+                authResponse(401, [
+                    'success' => false,
+                    'message' => 'Email bereits von anderem Account verwendet'
+                ]);
+            }
+
+            $code = random_int(100000, 999999);
+            $expiresAt = time() + CODE_LIFETIME;
+
+            $stmt = $pdo->prepare(
+                'DELETE FROM 2facodes WHERE email = ?'
+            );
+            $stmt->execute([
+                $email
+            ]);
+            
+            $stmt = $pdo->prepare(
+                'INSERT INTO 2facodes (email, code, validuntil)
+                 VALUES (?, ?, ?)'
+            );
+
+            $stmt->execute([
+                $email,
+                $code,
+                date('Y-m-d H:i:s', $expiresAt)
+            ]);
+
+            mailVerifyCode($code, $email);
+
+            authResponse(200, [
+                'success' => true,
+                'message' => 'Code wurde gesendet',
+                'DEBUG: code' => $code,
+                'DEBUG: expires_at' => date('Y-m-d H:i:s', $expiresAt)
+            ]);
+        }
+
+        if ($input['act'] === 'checkAndRegister') {
+
+            if (
+                !isset($input['email'], $input['code'], $input['first_name'],$input['last_name'], $input['username'], $input['password']) ||
+                !is_string($input['email']) ||
+                !is_string($input['code']) ||
+                !is_string($input['first_name']) ||
+                !is_string($input['last_name']) ||
+                !is_string($input['username']) ||
+                !is_string($input['password'])
+            ) {
+                authResponse(400, [
+                    'success' => false,
+                    'message' => 'Email, username, first- and lastname, password and code are required'
+                ]);
+            }
+
+            $email = trim($input['email']);
+            $code = trim($input['code']);
+            $first_name = ucfirst(strtolower(trim($input['first_name'])));
+            $last_name = ucfirst(strtolower(trim($input['last_name'])));
+            $username = trim($input['username']);
+            $password_hash = password_hash(trim($input['password']), PASSWORD_ARGON2ID);
+
+            $stmt = $pdo->prepare(
+                'SELECT validuntil
+                 FROM 2facodes
+                 WHERE email = ? AND code = ?'
+            );
+
+            $stmt->execute([$email, $code]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$user) {
+                authResponse(401, [
+                    'success' => false,
+                    'message' => 'Falscher Code'
+                ]);
+            }
+
+            if (strtotime($user['validuntil']) < time()) {
+                authResponse(401, [
+                    'success' => false,
+                    'message' => 'Abgelaufener Code'
+                ]);
+            }
+
+            $stmt = $pdo->prepare(
+                'DELETE FROM 2facodes WHERE email = ?'
+            );
+            $stmt->execute([
+                $email
+            ]);
+            
+            $stmt = $pdo->prepare(
+                'INSERT INTO users (first_name, last_name, username, password_hash, role, email)
+                 VALUES (?, ?, ?, ?, ?, ?)'
+            );
+
+            $stmt->execute([
+                $first_name,
+                $last_name,
+                $username,
+                $password_hash,
+                'user',
+                $email
+            ]);
+
+            authResponse(200, [
+                'success' => true,
+                'message' => 'Registrierung abgeschlossen!'
             ]);
         }
 
