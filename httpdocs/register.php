@@ -1,3 +1,12 @@
+<?php
+    require_once __DIR__ . '/api/auth.php';
+
+    if (isAuthenticatet()) {
+        header('Location: /dashboard');
+        exit;
+    }
+?>
+
 <!doctype html>
 <html>
 <head>
@@ -7,7 +16,7 @@
     content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>SCHUHU - SOON TO BE!</title>
+    <title>SCHUHU - Registrieren</title>
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/suai.css">
     <meta name="msapplication-TileColor" content="#da532c">
@@ -22,13 +31,13 @@
     <link rel="manifest" href="/assets/favicon/site.webmanifest" />
 
     <!-- HTML Tags -->
-    <meta name="description" content="SCHUHU - SOON TO BE">
+    <meta name="description" content="SCHUHU - Registrieren">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:url" content="https://schuhu.liolp.ch">
     <meta property="og:type" content="website">
     <meta property="og:title" content="SCHUHU">
-    <meta property="og:description" content="SCHUHU - SOON TO BE">
+    <meta property="og:description" content="SCHUHU - Registrieren">
     <meta property="og:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png"><!-- Load error, please check URL -->
 
     <!-- Twitter Meta Tags -->
@@ -36,7 +45,7 @@
     <meta property="twitter:domain" content="schuhu.liolp.ch">
     <meta property="twitter:url" content="https://schuhu.liolp.ch">
     <meta name="twitter:title" content="SCHUHU">
-    <meta name="twitter:description" content="SCHUHU - SOON TO BE">
+    <meta name="twitter:description" content="SCHUHU - Registrieren">
     <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
 </head>
 <body>
@@ -78,27 +87,57 @@
     </script>
     <div class="container">
         <img src="assets/img/branding/schuhu_text.svg" width="250"/>
-        <h2>Willkommen zurück!</h2>
-        <strong>Melde dich bitte an.</strong>
+        <h2>Konto erstellen!</h2>
+        <strong>SCHUHU beitreten.</strong>
 
-        <form id="authForm">
-            <div id="loginStep">
+        <form id="regForm">
+            <div id="regStep" class="regStep">
+                <div class="input-group-row">
+                    <div>
+                        <label>Vorname</label>
+                        <input type="text" id="regFirstName" placeholder="Hans" required="">
+                    </div>
+                    <div>
+                        <label>Nachname</label>
+                        <input type="text" id="regLastName" placeholder="Meier" required="">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Benutzername</label>
+                    <input type="text" id="regUsername" placeholder="hans_meier" required="" disabled>
+                </div>
+                <script>
+                    const firstNameInput = document.getElementById('regFirstName');
+                    const lastNameInput = document.getElementById('regLastName');
+                    const usernameInput = document.getElementById('regUsername');
+                    function updateUsername() {
+                        const first = firstNameInput.value.trim().toLowerCase().replace(/[\s\p{Emoji}]/gu, '');
+                        const last = lastNameInput.value.trim().toLowerCase().replace(/[\s\p{Emoji}]/gu, '');
+
+                        if (first && last) {
+                        usernameInput.value = `su.${first}${last}#` + Math.floor(100000 + Math.random() * 900000);
+                        } else {
+                        usernameInput.value = first || last;
+                        }
+                    }
+                    firstNameInput.addEventListener('input', updateUsername);
+                    lastNameInput.addEventListener('input', updateUsername);
+                </script>
                 <div class="input-group">
                     <label>E-Mail</label>
-                    <input type="email" id="loginMail" placeholder="name@example.com" required="">
+                    <input type="email" id="regMail" placeholder="name@example.com" required="">
                 </div>
                 
                 <div class="input-group">
                     <label>Passwort</label>
-                    <input type="password" id="loginPassword" placeholder="Super geheimes Passwort." required="">
-                    <a href="reset-password" class="forgot-password" id="forgotLink">Shit, Passwort vergessen!  </a>
+                    <input type="password" id="regPassword" placeholder="Super geheimes Passwort." required="">
                 </div>
-                <button type="submit" class="btn-submit" id="submitBtn">Anmelden</button>
+                <button type="submit" class="btn-submit" id="submitBtn">Code senden</button>
             </div>
         </form>
         
         <p class="register-text">
-            Hast du kein Konto? <a href="register">Registrieren</a>
+            Hast du bereits ein Konto? <a href="login">Anmelden</a>
         </p>
         <footer>
             <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>
