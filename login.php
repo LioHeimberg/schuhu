@@ -1,3 +1,12 @@
+<?php
+    require_once __DIR__ . '/api/auth.php';
+
+    if (isAuthenticatet()) {
+        header('Location: /dashboard');
+        exit;
+    }
+?>
+
 <!doctype html>
 <html>
 <head>
@@ -7,9 +16,9 @@
     content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>SCHUHU - SOON TO BE!</title>
+    <title>SCHUHU - Login</title>
     <link rel="stylesheet" href="assets/css/styles.56cca09a.css">
-    <link rel="stylesheet" href="assets/css/suai.ab30e740.css">
+    <link rel="stylesheet" href="assets/css/suai.e36cb4d3.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
@@ -22,13 +31,13 @@
     <link rel="manifest" href="/assets/favicon/site.webmanifest" />
 
     <!-- HTML Tags -->
-    <meta name="description" content="SCHUHU - SOON TO BE">
+    <meta name="description" content="SCHUHU - Login">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:url" content="https://schuhu.liolp.ch">
     <meta property="og:type" content="website">
     <meta property="og:title" content="SCHUHU">
-    <meta property="og:description" content="SCHUHU - SOON TO BE">
+    <meta property="og:description" content="SCHUHU - Login">
     <meta property="og:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png"><!-- Load error, please check URL -->
 
     <!-- Twitter Meta Tags -->
@@ -36,7 +45,7 @@
     <meta property="twitter:domain" content="schuhu.liolp.ch">
     <meta property="twitter:url" content="https://schuhu.liolp.ch">
     <meta name="twitter:title" content="SCHUHU">
-    <meta name="twitter:description" content="SCHUHU - SOON TO BE">
+    <meta name="twitter:description" content="SCHUHU - Login">
     <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
 </head>
 <body>
@@ -52,7 +61,6 @@
 
         function buildBackground() {
             grid.innerHTML = '';
-            // Calculate enough rows and columns to cover oversized container
             const rows = Math.ceil((window.innerHeight * 2) / 70);
             const cols = Math.ceil((window.innerWidth * 2) / 70);
 
@@ -105,14 +113,14 @@
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
     <script type="module">
-        import { BUILD_VERSION } from './assets/js/config.e334bb48.js';
+        import { BUILD_VERSION } from './assets/js/config.5b3d8a42.js';
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
         });
     </script>
     <script type="module">
-        import { API_BASE_URL } from './assets/js/config.e334bb48.js';
+        import { API_BASE_URL } from './assets/js/config.5b3d8a42.js';
         import { toast } from './assets/js/toasts.d0a7f3d2.js';
 
         document.getElementById('authForm').addEventListener('submit', async function(e) {
