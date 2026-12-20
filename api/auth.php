@@ -199,9 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             authResponse(200, [
                 'success' => true,
-                'message' => 'Login successful',
-                'user' => $user,
-                'expires_at' => date('Y-m-d H:i:s', $expiresAt)
+                'message' => 'Login successful'
             ]);
         }
 
@@ -303,9 +301,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             authResponse(200, [
                 'success' => true,
-                'message' => 'Code wurde gesendet',
-                'DEBUG: code' => $code,
-                'DEBUG: expires_at' => date('Y-m-d H:i:s', $expiresAt)
+                'message' => 'Code wurde gesendet'
             ]);
         }
 
