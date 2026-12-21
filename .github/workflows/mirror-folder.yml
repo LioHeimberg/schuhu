@@ -174,10 +174,15 @@ jobs:
 
           echo "Last release tag: ${LAST_TAG:-None}"
 
-          if [ -n "$LAST_TAG" ]; then
-            echo "**Full Changelog:** [${LAST_TAG}...v${VERSION}](https://github.com/${{ github.repository }}/compare/${LAST_TAG}...v${VERSION})"
+          if [ -z "$LAST_TAG" ]; then
+            RANGE="HEAD~15..HEAD"
+            if ! git rev-parse --verify HEAD~15 >/dev/null 2>&1; then
+              RANGE="HEAD"
+            fi
+            COMPARE_TEXT="Initial Release"
           else
-            echo "**Full Changelog:** Initial Release"
+            RANGE="${LAST_TAG}..HEAD"
+            COMPARE_TEXT="${LAST_TAG}...v${VERSION}"
           fi
 
           # Kategorien vorbereiten
@@ -301,25 +306,31 @@ jobs:
 
             echo "---"
             echo ""
+            # Normalize version for Git tags and compare URLs
+            SAFE_VERSION=$(echo "$VERSION" | sed 's/ //g')
+
             if [ -n "$LAST_TAG" ]; then
-              echo "**Full Changelog:** [${COMPARE_TEXT}](https://github.com/${{ github.repository }}/compare/${LAST_TAG}...v${VERSION})"
+                COMPARE_TEXT="${LAST_TAG}...v${SAFE_VERSION}"
+                COMPARE_URL="https://github.com/${{ github.repository }}/compare/${LAST_TAG}...v${SAFE_VERSION}"
+
+                echo "**Full Changelog:** [${COMPARE_TEXT}](${COMPARE_URL})"
             else
-              echo "**Full Changelog:** Initial Release"
+                echo "**Full Changelog:** Initial Release"
             fi
             echo ""
             echo "---"
             echo ""
             echo '<div align="center">'
-            echo ""
-            echo '### SCHUHU'
-            echo ""
-            echo '*Your school day. A little easier.*'
-            echo ""
-            echo 'Made with ❤️ for the students of OS Wünnewil.'
-            echo ""
-            echo "© ${COPYRIGHT_YEAR} SCHUHU · IVE Project"
-            echo ""
-            echo '</div>'
+          echo ""
+          echo '### SCHUHU'
+          echo ""
+          echo '*Your school day. A little easier.*'
+          echo ""
+          echo 'Made with ❤️ for the students of OS Wünnewil.'
+          echo ""
+          echo "© ${COPYRIGHT_YEAR} SCHUHU · IVE Project"
+          echo ""
+          echo '</div>'
 
           } > changelog.md
 
