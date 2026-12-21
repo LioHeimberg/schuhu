@@ -229,14 +229,20 @@ jobs:
                 ;;
             esac
 
-            # GitHub-Username des Commit-Autors ermitteln
-            AUTHOR=$(git log -1 --format="%an" "$HASH")
+            AUTHOR_EMAIL=$(git log -1 --format="%ae" "$HASH")
 
-            # Falls der Autorname nicht direkt einem GitHub-Username entspricht,
-            # wird der Name als Fallback verwendet
-            AUTHOR=$(echo "$AUTHOR" | sed 's/^/@/')
+            AUTHOR=$(curl -s \
+              -H "Authorization: Bearer ${{ github.token }}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/commits/${HASH}" \
+              | jq -r '.author.login // empty')
 
-            ENTRY="- ${SUBJECT} (by ${AUTHOR} in [${HASH}](https://github.com/${{ github.repository }}/commit/${HASH}))"
+            # Fallback, falls kein GitHub-Account zugeordnet werden kann
+            if [ -z "$AUTHOR" ]; then
+              AUTHOR=$(git log -1 --format="%an" "$HASH" | sed 's/ /-/g')
+            fi
+
+            ENTRY="- ${SUBJECT} (by @${AUTHOR} in [${HASH}](https://github.com/${{ github.repository }}/commit/${HASH}))"
 
             # Eintrag der Kategorie zuweisen
             case "$CATEGORY" in
