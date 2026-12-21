@@ -347,6 +347,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            if ($codeType === 'resetPassword') {
+                $stmt = $pdo->prepare(
+                    'SELECT email
+                     FROM users
+                     WHERE email = ?'
+                );
+
+                $stmt->execute([$email]);
+                $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                if (!$user) {
+                    authResponse(401, [
+                        'success' => false,
+                        'message' => 'Email nicht gefunden'
+                    ]);
+                }
+            }
+
             $filePath = __DIR__ . '/disposable_email_blocklist.conf';
             if (file_exists($filePath)) {
                 $blockedDomains = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
