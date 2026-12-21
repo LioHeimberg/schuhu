@@ -61,7 +61,7 @@ function getAuthenticatedSession(): ?array {
            AND s.expires_at > NOW()
     ');
 
-    $stmt->execute([$token]);
+    $stmt->execute([hash('sha256', $token)]);
 
     $session = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -85,7 +85,7 @@ function getUserInfos(): ?array {
            AND s.expires_at > NOW()
     ');
 
-    $stmt->execute([$token]);
+    $stmt->execute([hash('sha256', $token)]);
 
     $session = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -189,7 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmt->execute([
                 $user['id'],
-                $token,
+                hash('sha256', $token),
                 date('Y-m-d H:i:s', $expiresAt)
             ]);
 
@@ -211,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt = $pdo->prepare(
                     'DELETE FROM sessions WHERE token = ?'
                 );
-                $stmt->execute([$token]);
+                $stmt->execute([hash('sha256', $token)]);
             }
 
             clearAuthCookie();
