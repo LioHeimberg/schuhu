@@ -174,15 +174,10 @@ jobs:
 
           echo "Last release tag: ${LAST_TAG:-None}"
 
-          if [ -z "$LAST_TAG" ]; then
-            RANGE="HEAD~15..HEAD"
-            if ! git rev-parse --verify HEAD~15 >/dev/null 2>&1; then
-              RANGE="HEAD"
-            fi
-            COMPARE_TEXT="Initial Release"
+          if [ -n "$LAST_TAG" ]; then
+            echo "**Full Changelog:** [${LAST_TAG}...v${VERSION}](https://github.com/${{ github.repository }}/compare/${LAST_TAG}...v${VERSION})"
           else
-            RANGE="${LAST_TAG}..HEAD"
-            COMPARE_TEXT="${LAST_TAG}...v${VERSION}"
+            echo "**Full Changelog:** Initial Release"
           fi
 
           # Kategorien vorbereiten
