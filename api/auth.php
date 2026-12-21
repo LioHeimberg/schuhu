@@ -134,6 +134,58 @@ function authResponse(int $status, array $data): never {
     exit;
 }
 
+function rateLimitExceeded(
+    PDO $pdo,
+    string $key,
+    int $maxAttempts,
+    int $windowSeconds
+): bool {
+
+    $now = date('Y-m-d H:i:s');
+
+    $cutoff = date(
+        'Y-m-d H:i:s',
+        time() - $windowSeconds
+    );
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO rate_limits
+            (rate_key, attempts, window_started_at)
+         VALUES (?, 1, ?)
+         ON DUPLICATE KEY UPDATE
+            attempts = IF(
+                window_started_at < ?,
+                1,
+                attempts + 1
+            ),
+            window_started_at = IF(
+                window_started_at < ?,
+                ?,
+                window_started_at
+            )'
+    );
+
+    $stmt->execute([
+        $key,
+        $now,
+        $cutoff,
+        $cutoff,
+        $now
+    ]);
+
+    $stmt = $pdo->prepare(
+        'SELECT attempts
+         FROM rate_limits
+         WHERE rate_key = ?'
+    );
+
+    $stmt->execute([$key]);
+
+    $attempts = (int) $stmt->fetchColumn();
+
+    return $attempts > $maxAttempts;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $input = json_decode(file_get_contents('php://input'), true);
@@ -244,6 +296,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'success' => false,
                     'message' => 'Invalid code type'
                 ]);
+            }
+
+            if ($codeType === 'resetPassword') {
+
+                $emailLimited = rateLimitExceeded(
+                    $pdo,
+                    'reset-send-email:' . hash('sha256', strtolower($email)),
+                    3,
+                    900
+                );
+
+                $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+
+                $ipLimited = rateLimitExceeded(
+                    $pdo,
+                    'reset-send-ip:' . hash('sha256', $ip),
+                    10,
+                    900
+                );
+
+                if ($emailLimited || $ipLimited) {
+                    authResponse(429, [
+                        'success' => false,
+                        'message' => 'Zu viele Anfragen. Bitte später erneut versuchen.'
+                    ]);
+                }
             }
 
             $filePath = __DIR__ . '/disposable_email_blocklist.conf';
@@ -413,6 +491,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($input['email']);
             $code = trim($input['code']);
             $password_hash = password_hash(trim($input['password']), PASSWORD_ARGON2ID);
+
+
+            $emailLimited = rateLimitExceeded(
+                $pdo,
+                'reset-verify-email:' . hash('sha256', strtolower($email)),
+                5,
+                600
+            );
+
+            $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+
+            $ipLimited = rateLimitExceeded(
+                $pdo,
+                'reset-verify-ip:' . hash('sha256', $ip),
+                20,
+                600
+            );
+
+            if ($emailLimited || $ipLimited) {
+                authResponse(429, [
+                    'success' => false,
+                    'message' => 'Zu viele Versuche. Bitte später erneut versuchen.'
+                ]);
+            }
 
             $stmt = $pdo->prepare(
                 'SELECT validuntil
