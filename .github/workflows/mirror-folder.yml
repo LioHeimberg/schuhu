@@ -306,17 +306,25 @@ jobs:
 
             echo "---"
             echo ""
-            echo "**Full Changelog:** ${COMPARE_TEXT}"
+            if [ -n "$LAST_TAG" ]; then
+              echo "**Full Changelog:** [${COMPARE_TEXT}](https://github.com/${{ github.repository }}/compare/${LAST_TAG}...v${VERSION})"
+            else
+              echo "**Full Changelog:** Initial Release"
+            fi
             echo ""
             echo "---"
             echo ""
-            echo "# SCHUHU"
+            echo '<div align="center">'
             echo ""
-            echo "*Your school day. A little easier.*"
+            echo '### SCHUHU'
             echo ""
-            echo "Made with ❤️ for the students of OS Wünnewil."
+            echo '*Your school day. A little easier.*'
+            echo ""
+            echo 'Made with ❤️ for the students of OS Wünnewil.'
             echo ""
             echo "© ${COPYRIGHT_YEAR} SCHUHU · IVE Project"
+            echo ""
+            echo '</div>'
 
           } > changelog.md
 
