@@ -370,7 +370,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $stmt = $pdo->prepare(
-                'DELETE FROM 2facodes WHERE email = ?'
+                'DELETE FROM 2facodes WHERE email = ? AND purpose = "register"'
             );
             $stmt->execute([
                 $email
