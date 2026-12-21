@@ -1,10 +1,11 @@
 -- SCHUHU Database Schema
--- Version: v0.0.1
+-- Version: v0.2.5
 
 DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `2facodes`;
 DROP TABLE IF EXISTS `tokens`;
 DROP TABLE IF EXISTS `sessions`;
+DROP TABLE IF EXISTS `rate_limits`;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -44,3 +45,9 @@ CREATE TABLE IF NOT EXISTS `sessions` (
     INDEX idx_user (`user_id`),
     FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+    rate_key VARCHAR(191) PRIMARY KEY,
+    attempts INT NOT NULL DEFAULT 0,
+    window_started_at DATETIME NOT NULL
+) ENGINE=InnoDB;
