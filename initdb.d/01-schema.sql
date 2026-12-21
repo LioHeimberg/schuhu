@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS 2facodes (
     email VARCHAR(255),
     code VARCHAR(10),
+    purpose VARCHAR(20) NOT NULL,
     validuntil DATETIME NOT NULL,
     PRIMARY KEY (email, code)
 );

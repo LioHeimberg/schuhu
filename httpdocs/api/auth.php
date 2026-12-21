@@ -239,6 +239,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($input['email']);
             $codeType = trim($input['codeType']);
 
+            if ($codeType !== 'register' && $codeType !== 'resetPassword') {
+                authResponse(400, [
+                    'success' => false,
+                    'message' => 'Invalid code type'
+                ]);
+            }
+
             $filePath = __DIR__ . '/disposable_email_blocklist.conf';
             if (file_exists($filePath)) {
                 $blockedDomains = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -292,14 +299,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             
             $stmt = $pdo->prepare(
-                'INSERT INTO 2facodes (email, code, validuntil)
-                 VALUES (?, ?, ?)'
+                'INSERT INTO 2facodes (email, code, validuntil, purpose)
+                 VALUES (?, ?, ?, ?)'
             );
 
             $stmt->execute([
                 $email,
                 $code,
-                date('Y-m-d H:i:s', $expiresAt)
+                date('Y-m-d H:i:s', $expiresAt),
+                $codeType
             ]);
 
             if ($codeType === 'register') {
@@ -341,7 +349,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare(
                 'SELECT validuntil
                  FROM 2facodes
-                 WHERE email = ? AND code = ?'
+                 WHERE email = ? AND code = ? AND purpose = "register"'
             );
 
             $stmt->execute([$email, $code]);
@@ -409,7 +417,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare(
                 'SELECT validuntil
                  FROM 2facodes
-                 WHERE email = ? AND code = ?'
+                 WHERE email = ? AND code = ? AND purpose = "resetPassword"'
             );
 
             $stmt->execute([$email, $code]);
