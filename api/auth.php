@@ -215,6 +215,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($input['email']);
             $password = $input['password'];
 
+            $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+
+            $emailLimited = rateLimitExceeded(
+                $pdo,
+                'login-email:' . hash('sha256', strtolower($email)),
+                10,
+                900
+            );
+
+            $ipLimited = rateLimitExceeded(
+                $pdo,
+                'login-ip:' . hash('sha256', $ip),
+                30,
+                900
+            );
+
+            if ($emailLimited || $ipLimited) {
+                authResponse(429, [
+                    'success' => false,
+                    'message' => 'Zu viele Anfragen. Bitte später erneut versuchen.'
+                ]);
+            }
+
             $stmt = $pdo->prepare(
                 'SELECT id, email, password_hash, role, first_name, last_name, username
                  FROM users
@@ -324,6 +347,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            if ($codeType === 'resetPassword') {
+                $stmt = $pdo->prepare(
+                    'SELECT email
+                     FROM users
+                     WHERE email = ?'
+                );
+
+                $stmt->execute([$email]);
+                $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                if (!$user) {
+                    authResponse(401, [
+                        'success' => false,
+                        'message' => 'Email nicht gefunden'
+                    ]);
+                }
+            }
+
             $filePath = __DIR__ . '/disposable_email_blocklist.conf';
             if (file_exists($filePath)) {
                 $blockedDomains = file($filePath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -370,10 +411,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $expiresAt = time() + CODE_LIFETIME;
 
             $stmt = $pdo->prepare(
-                'DELETE FROM 2facodes WHERE email = ?'
+                'DELETE FROM 2facodes WHERE email = ? AND purpose = ?'
             );
             $stmt->execute([
-                $email
+                $email,
+                $codeType
             ]);
             
             $stmt = $pdo->prepare(
