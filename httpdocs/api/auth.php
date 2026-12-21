@@ -154,12 +154,12 @@ function rateLimitExceeded(
          VALUES (?, 1, ?)
          ON DUPLICATE KEY UPDATE
             attempts = IF(
-                window_started_at < ?,
+                window_started_at <= ?,
                 1,
                 attempts + 1
             ),
             window_started_at = IF(
-                window_started_at < ?,
+                window_started_at <= ?,
                 ?,
                 window_started_at
             )'
