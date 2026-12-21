@@ -99,7 +99,7 @@
                 <div class="input-group">
                     <label>Passwort</label>
                     <input type="password" id="loginPassword" placeholder="Super geheimes Passwort." required="">
-                    <a href="reset-password" class="forgot-password" id="forgotLink">Shit, Passwort vergessen!  </a>
+                    <a href="resetPassword" class="forgot-password" id="forgotLink">Shit, Passwort vergessen!  </a>
                 </div>
                 <button type="submit" class="btn-submit" id="submitBtn">Anmelden</button>
             </div>

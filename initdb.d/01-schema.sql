@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS 2facodes (
     email VARCHAR(255),
     code VARCHAR(10),
     validuntil DATETIME NOT NULL,
-    PRIMARY KEY (domain, code)
+    PRIMARY KEY (email, code)
 );
 
 CREATE TABLE IF NOT EXISTS tokens (

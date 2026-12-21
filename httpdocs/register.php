@@ -166,24 +166,24 @@
                     const errorEl = document.getElementById('otp-error');
 
                     function syncSlots() {
-                    const digits = input.value.replace(/\D/g, '').slice(0, 6);
-                    input.value = digits;
+                        const digits = input.value.replace(/\D/g, '').slice(0, 6);
+                        input.value = digits;
 
-                    slots.forEach((slot, i) => {
-                        slot.textContent = digits[i] || '';
-                        slot.classList.toggle('is-active', i === Math.min(digits.length, 5));
-                    });
+                        slots.forEach((slot, i) => {
+                            slot.textContent = digits[i] || '';
+                            slot.classList.toggle('is-active', i === Math.min(digits.length, 5));
+                        });
                     }
                     input.addEventListener('invalid', (e) => {
                     e.preventDefault();
                     if (errorEl) errorEl.textContent = 'Enter all 6 digits.';
-                    slots.forEach((slot) => slot.classList.add('is-error'));
+                        slots.forEach((slot) => slot.classList.add('is-error'));
                     });
 
                     input.addEventListener('input', () => {
                     if (errorEl) errorEl.textContent = '';
-                    slots.forEach((slot) => slot.classList.remove('is-error'));
-                    syncSlots();
+                        slots.forEach((slot) => slot.classList.remove('is-error'));
+                        syncSlots();
                     });
                     input.addEventListener('focus', syncSlots);
                 </script>
@@ -275,6 +275,7 @@
                             credentials: 'include',
                             body: JSON.stringify({
                                 act: 'sendCode',
+                                codeType: 'register',
                                 email
                             })
                         });

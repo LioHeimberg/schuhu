@@ -226,15 +226,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if (
                 !isset($input['email']) ||
-                !is_string($input['email'])
+                !isset($input['codeType']) ||
+                !is_string($input['email']) ||
+                !is_string($input['codeType'])
             ) {
                 authResponse(400, [
                     'success' => false,
-                    'message' => 'Email is required'
+                    'message' => 'Email and code type are required'
                 ]);
             }
 
             $email = trim($input['email']);
+            $codeType = trim($input['codeType']);
 
             $filePath = __DIR__ . '/disposable_email_blocklist.conf';
             if (file_exists($filePath)) {
@@ -260,20 +263,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
             }
 
-            $stmt = $pdo->prepare(
-                'SELECT email
-                 FROM users
-                 WHERE email = ?'
-            );
+            if ($codeType === 'register') {
+                $stmt = $pdo->prepare(
+                    'SELECT email
+                     FROM users
+                     WHERE email = ?'
+                );
 
-            $stmt->execute([$email]);
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+                $stmt->execute([$email]);
+                $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            if ($user) {
-                authResponse(401, [
-                    'success' => false,
-                    'message' => 'Email bereits von anderem Account verwendet'
-                ]);
+                if ($user) {
+                    authResponse(401, [
+                        'success' => false,
+                        'message' => 'Email bereits von anderem Account verwendet'
+                    ]);
+                }
             }
 
             $code = random_int(100000, 999999);
@@ -297,7 +302,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 date('Y-m-d H:i:s', $expiresAt)
             ]);
 
-            mailVerifyCode($code, $email);
+            if ($codeType === 'register') {
+                mailVerifyCode($code, $email);
+            } elseif ($codeType === 'resetPassword') {
+                mailResetPasswordCode($code, $email);
+            }
 
             authResponse(200, [
                 'success' => true,
@@ -376,6 +385,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             authResponse(200, [
                 'success' => true,
                 'message' => 'Registrierung abgeschlossen!'
+            ]);
+        }
+
+        if ($input['act'] === 'checkAndResetPassword') {
+
+            if (
+                !isset($input['email'], $input['code'], $input['password']) ||
+                !is_string($input['email']) ||
+                !is_string($input['code']) ||
+                !is_string($input['password'])
+            ) {
+                authResponse(400, [
+                    'success' => false,
+                    'message' => 'Email, password and code are required'
+                ]);
+            }
+
+            $email = trim($input['email']);
+            $code = trim($input['code']);
+            $password_hash = password_hash(trim($input['password']), PASSWORD_ARGON2ID);
+
+            $stmt = $pdo->prepare(
+                'SELECT validuntil
+                 FROM 2facodes
+                 WHERE email = ? AND code = ?'
+            );
+
+            $stmt->execute([$email, $code]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$user) {
+                authResponse(401, [
+                    'success' => false,
+                    'message' => 'Falscher Code'
+                ]);
+            }
+
+            if (strtotime($user['validuntil']) < time()) {
+                authResponse(401, [
+                    'success' => false,
+                    'message' => 'Abgelaufener Code'
+                ]);
+            }
+
+            $stmt = $pdo->prepare(
+                'DELETE FROM 2facodes WHERE email = ?'
+            );
+            $stmt->execute([
+                $email
+            ]);
+            
+            $stmt = $pdo->prepare(
+                'UPDATE users SET password_hash = ? WHERE email = ?'
+            );
+
+            $stmt->execute([
+                $password_hash,
+                $email
+            ]);
+
+            authResponse(200, [
+                'success' => true,
+                'message' => 'Passwort erfolgreich zurückgesetzt!'
             ]);
         }
 
