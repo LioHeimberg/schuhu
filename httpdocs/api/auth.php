@@ -215,6 +215,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($input['email']);
             $password = $input['password'];
 
+            $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+
+            $emailLimited = rateLimitExceeded(
+                $pdo,
+                'login-email:' . hash('sha256', strtolower($email)),
+                10,
+                900
+            );
+
+            $ipLimited = rateLimitExceeded(
+                $pdo,
+                'login-ip:' . hash('sha256', $ip),
+                30,
+                900
+            );
+
+            if ($emailLimited || $ipLimited) {
+                authResponse(429, [
+                    'success' => false,
+                    'message' => 'Zu viele Anfragen. Bitte später erneut versuchen.'
+                ]);
+            }
+
             $stmt = $pdo->prepare(
                 'SELECT id, email, password_hash, role, first_name, last_name, username
                  FROM users
