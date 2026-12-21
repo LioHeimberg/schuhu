@@ -393,10 +393,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $expiresAt = time() + CODE_LIFETIME;
 
             $stmt = $pdo->prepare(
-                'DELETE FROM 2facodes WHERE email = ?'
+                'DELETE FROM 2facodes WHERE email = ? AND purpose = ?'
             );
             $stmt->execute([
-                $email
+                $email,
+                $codeType
             ]);
             
             $stmt = $pdo->prepare(
