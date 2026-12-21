@@ -516,51 +516,96 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
             }
 
-            $stmt = $pdo->prepare(
-                'SELECT validuntil
-                 FROM 2facodes
-                 WHERE email = ? AND code = ? AND purpose = "resetPassword"'
-            );
+            try {
 
-            $stmt->execute([$email, $code]);
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+                $pdo->beginTransaction();
 
-            if (!$user) {
-                authResponse(401, [
-                    'success' => false,
-                    'message' => 'Falscher Code'
+                $stmt = $pdo->prepare(
+                    'SELECT validuntil
+                    FROM 2facodes
+                    WHERE email = ?
+                    AND code = ?
+                    AND purpose = ?
+                    FOR UPDATE'
+                );
+
+                $stmt->execute([
+                    $email,
+                    $code,
+                    'resetPassword'
                 ]);
-            }
 
-            if (strtotime($user['validuntil']) < time()) {
-                authResponse(401, [
-                    'success' => false,
-                    'message' => 'Abgelaufener Code'
+                $resetCode = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                if (
+                    !$resetCode ||
+                    strtotime($resetCode['validuntil']) <= time()
+                ) {
+                    $pdo->rollBack();
+
+                    authResponse(401, [
+                        'success' => false,
+                        'message' => 'Falscher oder abgelaufener Code'
+                    ]);
+                }
+
+                $stmt = $pdo->prepare(
+                    'SELECT id FROM users WHERE email = ? FOR UPDATE'
+                );
+
+                $stmt->execute([$email]);
+
+                $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                if (!$user) {
+                    $pdo->rollBack();
+
+                    authResponse(401, [
+                        'success' => false,
+                        'message' => 'Falscher oder abgelaufener Code'
+                    ]);
+                }
+
+                $stmt = $pdo->prepare(
+                    'UPDATE users
+                    SET password_hash = ?
+                    WHERE id = ?'
+                );
+
+                $stmt->execute([
+                    $password_hash,
+                    $user['id']
                 ]);
+
+                $stmt = $pdo->prepare(
+                    'DELETE FROM 2facodes
+                    WHERE email = ?
+                    AND purpose = ?'
+                );
+
+                $stmt->execute([
+                    $email,
+                    'resetPassword'
+                ]);
+
+                $stmt = $pdo->prepare(
+                    'DELETE FROM sessions WHERE user_id = ?'
+                );
+
+                $stmt->execute([
+                    $user['id']
+                ]);
+
+                $pdo->commit();
+
+            } catch (Throwable $e) {
+
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+
+                throw $e;
             }
-
-            $stmt = $pdo->prepare(
-                'DELETE FROM 2facodes WHERE email = ?'
-            );
-            $stmt->execute([
-                $email
-            ]);
-            
-            $stmt = $pdo->prepare(
-                'UPDATE users SET password_hash = ? WHERE email = ?'
-            );
-
-            $stmt->execute([
-                $password_hash,
-                $email
-            ]);
-
-            $stmt = $pdo->prepare(
-                'DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = ?)'
-            );
-            $stmt->execute([
-                $email
-            ]);
 
             authResponse(200, [
                 'success' => true,
