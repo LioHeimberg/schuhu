@@ -453,6 +453,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $email
             ]);
 
+            $stmt = $pdo->prepare(
+                'DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = ?)'
+            );
+            $stmt->execute([
+                $email
+            ]);
+
             authResponse(200, [
                 'success' => true,
                 'message' => 'Passwort erfolgreich zurückgesetzt!'
