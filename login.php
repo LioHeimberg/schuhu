@@ -113,14 +113,14 @@
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
     <script type="module">
-        import { BUILD_VERSION } from './assets/js/config.ced656f2.js';
+        import { BUILD_VERSION } from './assets/js/config.d7cbe30b.js';
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
         });
     </script>
     <script type="module">
-        import { API_BASE_URL } from './assets/js/config.ced656f2.js';
+        import { API_BASE_URL } from './assets/js/config.d7cbe30b.js';
         import { toast } from './assets/js/toasts.d0a7f3d2.js';
 
         document.getElementById('authForm').addEventListener('submit', async function(e) {
