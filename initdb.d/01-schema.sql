@@ -1,11 +1,11 @@
 -- SCHUHU Database Schema
--- Version: v0.2.5
+-- Version: v0.3.0
 
-DROP TABLE IF EXISTS `users`;
 DROP TABLE IF EXISTS `2facodes`;
 DROP TABLE IF EXISTS `tokens`;
 DROP TABLE IF EXISTS `sessions`;
 DROP TABLE IF EXISTS `rate_limits`;
+DROP TABLE IF EXISTS `users`;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
     last_logout DATETIME
 );
 
-CREATE TABLE IF NOT EXISTS 2facodes (
+CREATE TABLE IF NOT EXISTS `2facodes` (
     email VARCHAR(255),
     code VARCHAR(10),
     purpose VARCHAR(20) NOT NULL,
