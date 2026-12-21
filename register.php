@@ -166,24 +166,24 @@
                     const errorEl = document.getElementById('otp-error');
 
                     function syncSlots() {
-                    const digits = input.value.replace(/\D/g, '').slice(0, 6);
-                    input.value = digits;
+                        const digits = input.value.replace(/\D/g, '').slice(0, 6);
+                        input.value = digits;
 
-                    slots.forEach((slot, i) => {
-                        slot.textContent = digits[i] || '';
-                        slot.classList.toggle('is-active', i === Math.min(digits.length, 5));
-                    });
+                        slots.forEach((slot, i) => {
+                            slot.textContent = digits[i] || '';
+                            slot.classList.toggle('is-active', i === Math.min(digits.length, 5));
+                        });
                     }
                     input.addEventListener('invalid', (e) => {
                     e.preventDefault();
                     if (errorEl) errorEl.textContent = 'Enter all 6 digits.';
-                    slots.forEach((slot) => slot.classList.add('is-error'));
+                        slots.forEach((slot) => slot.classList.add('is-error'));
                     });
 
                     input.addEventListener('input', () => {
                     if (errorEl) errorEl.textContent = '';
-                    slots.forEach((slot) => slot.classList.remove('is-error'));
-                    syncSlots();
+                        slots.forEach((slot) => slot.classList.remove('is-error'));
+                        syncSlots();
                     });
                     input.addEventListener('focus', syncSlots);
                 </script>
@@ -198,14 +198,14 @@
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
     <script type="module">
-        import { BUILD_VERSION } from './assets/js/config.e1d857d8.js';
+        import { BUILD_VERSION } from './assets/js/config.869d9fa0.js';
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
         });
     </script>
     <script type="module">
-        import { API_BASE_URL } from './assets/js/config.e1d857d8.js';
+        import { API_BASE_URL } from './assets/js/config.869d9fa0.js';
         import { toast } from './assets/js/toasts.d0a7f3d2.js';
 
         document.getElementById('regForm').addEventListener('submit', async function(e) {
@@ -275,6 +275,7 @@
                             credentials: 'include',
                             body: JSON.stringify({
                                 act: 'sendCode',
+                                codeType: 'register',
                                 email
                             })
                         });

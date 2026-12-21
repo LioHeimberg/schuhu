@@ -1,5 +1,5 @@
-import { BUILD_VERSION } from './config.e1d857d8.js';
-import { API_BASE_URL } from './config.e1d857d8.js';
+import { BUILD_VERSION } from './config.869d9fa0.js';
+import { API_BASE_URL } from './config.869d9fa0.js';
 import { toast } from './toasts.d0a7f3d2.js';
 
 const versionTags = document.querySelectorAll('[id="version-tag"]');

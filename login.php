@@ -99,7 +99,7 @@
                 <div class="input-group">
                     <label>Passwort</label>
                     <input type="password" id="loginPassword" placeholder="Super geheimes Passwort." required="">
-                    <a href="reset-password" class="forgot-password" id="forgotLink">Shit, Passwort vergessen!  </a>
+                    <a href="resetPassword" class="forgot-password" id="forgotLink">Shit, Passwort vergessen!  </a>
                 </div>
                 <button type="submit" class="btn-submit" id="submitBtn">Anmelden</button>
             </div>
@@ -113,14 +113,14 @@
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
     <script type="module">
-        import { BUILD_VERSION } from './assets/js/config.e1d857d8.js';
+        import { BUILD_VERSION } from './assets/js/config.869d9fa0.js';
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
         });
     </script>
     <script type="module">
-        import { API_BASE_URL } from './assets/js/config.e1d857d8.js';
+        import { API_BASE_URL } from './assets/js/config.869d9fa0.js';
         import { toast } from './assets/js/toasts.d0a7f3d2.js';
 
         document.getElementById('authForm').addEventListener('submit', async function(e) {
