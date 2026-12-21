@@ -60,6 +60,6 @@
         <p>IVE-Projekt <strong>2026</strong></p>
         <a href="https://lio.familieheimberg.ch">Lio Heimberg</a>
     </div>
-    <script type="module" src="../assets/js/main.289365b9.js"></script>
+    <script type="module" src="../assets/js/main.da4e967e.js"></script>
 </body>
 </html>
