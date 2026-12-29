@@ -18,6 +18,16 @@
     --areas-color: #E5DFD1;
 }
 
+html[data-theme="dark"],
+:root[data-theme="dark"] {
+    --bg-color: #121212;
+    --primary-color: #E0E0E0;
+    --secondary-color: #B0B0A9;
+    --accent-color: #DAA533;
+    --details-color: #8A8A7D;
+    --areas-color: #1E1E1E;
+}
+
 body {
     font-family: Outfit;
     background-color: var(--bg-color);

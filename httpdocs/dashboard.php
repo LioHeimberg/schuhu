@@ -48,6 +48,16 @@
     <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
 </head>
 <body>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('schuhu-theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <div class="bg-wrapper">
         <div class="icon-grid" id="iconGrid"></div>
     </div>
@@ -88,6 +98,9 @@
         <h2>In Arbeit</h2>
         <h3>Hallo <strong id="userFirstName"></strong>!</h3>
         <button class="btn-secondary" id="logoutBtn">Abmelden</button>
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="btn-secondary">
+            <span class="toggle-text">Dark</span>
+        </button>
         <p>Diese Seite ist im Moment noch in Arbeit.</p>
         <p>IVE-Projekt <strong>2026</strong></p>
         <a href="https://lio.familieheimberg.ch">Lio Heimberg</a>

@@ -49,6 +49,16 @@
     <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
 </head>
 <body>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('schuhu-theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <div class="bg-wrapper">
         <div class="icon-grid" id="iconGrid"></div>
     </div>
