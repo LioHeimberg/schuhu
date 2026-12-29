@@ -17,7 +17,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - Login</title>
-    <link rel="stylesheet" href="assets/css/styles.56cca09a.css">
+    <link rel="stylesheet" href="assets/css/styles.963dcd4c.css">
     <link rel="stylesheet" href="assets/css/suai.e36cb4d3.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
@@ -49,6 +49,16 @@
     <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
 </head>
 <body>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('schuhu-theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <div class="bg-wrapper">
         <div class="icon-grid" id="iconGrid"></div>
     </div>
@@ -113,14 +123,14 @@
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
     <script type="module">
-        import { BUILD_VERSION } from './assets/js/config.9220211e.js';
+        import { BUILD_VERSION } from './assets/js/config.d9579513.js';
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
         });
     </script>
     <script type="module">
-        import { API_BASE_URL } from './assets/js/config.9220211e.js';
+        import { API_BASE_URL } from './assets/js/config.d9579513.js';
         import { toast } from './assets/js/toasts.d0a7f3d2.js';
 
         document.getElementById('authForm').addEventListener('submit', async function(e) {
