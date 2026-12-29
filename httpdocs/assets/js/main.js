@@ -91,13 +91,9 @@ document.getElementById('logoutBtn').addEventListener('click', async function(e)
     nav.classList.toggle('mobile-open', open);
     button.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-
-  // the menu button opens and closes the menu on small screens
   button.addEventListener('click', function () {
     setOpen(!menu.classList.contains('open'));
   });
-
-  // close it when clicking anywhere else, or pressing Escape
   document.addEventListener('click', function (e) {
     if (!nav.contains(e.target)) setOpen(false);
   });
