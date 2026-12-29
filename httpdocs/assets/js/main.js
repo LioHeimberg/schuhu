@@ -47,6 +47,14 @@ const userFirstNameTags = document.querySelectorAll('[id="userFirstName"]');
 userFirstNameTags.forEach(tag => {
     tag.innerText = userData.first_name
 });
+const userLastNameTags = document.querySelectorAll('[id="userLastName"]');
+userLastNameTags.forEach(tag => {
+    tag.innerText = userData.last_name
+});
+const userUsernameTags = document.querySelectorAll('[id="userUsername"]');
+userUsernameTags.forEach(tag => {
+    tag.innerText = userData.username
+});
 
 document.getElementById('logoutBtn').addEventListener('click', async function(e) {
     e.preventDefault();
@@ -72,3 +80,31 @@ document.getElementById('logoutBtn').addEventListener('click', async function(e)
         console.error('Logout failed:', error);
     }
 });
+
+(function () {
+  var nav = document.getElementById('gen-nav');
+  var menu = document.getElementById('gen-menu');
+  var button = nav.querySelector('.gen-hamburger');
+
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    nav.classList.toggle('mobile-open', open);
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  // the menu button opens and closes the menu on small screens
+  button.addEventListener('click', function () {
+    setOpen(!menu.classList.contains('open'));
+  });
+
+  // close it when clicking anywhere else, or pressing Escape
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+})();
