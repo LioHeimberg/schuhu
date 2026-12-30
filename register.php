@@ -17,7 +17,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - Registrieren</title>
-    <link rel="stylesheet" href="assets/css/styles.d0e7d4d5.css">
+    <link rel="stylesheet" href="assets/css/styles.02016701.css">
     <link rel="stylesheet" href="assets/css/suai.e36cb4d3.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">

@@ -399,3 +399,36 @@ footer {
     font-size: 12px;
     color: var(--details-color);
 }
+
+.img404 .cls-1 {
+  fill: var(--primary-color); 
+}
+
+.img404 .cls-2 {
+  fill: var(--bg-color); 
+}
+
+.img404 .cls-3 {
+  fill: var(--accent-color); 
+}
+
+.img404 .cls-4 {
+  fill: #fffffe; 
+}
+
+.img404 .cls-5 {
+  fill: #343735; 
+}
+
+.img404 .cls-6 {
+  fill: var(--secondary-color); 
+}
+
+.img404 .cls-7 {
+  stroke: var(--accent-color); 
+}
+
+.img404 .cls-8 {
+  fill: var(--accent-color);
+  stroke: var(--accent-color);
+}

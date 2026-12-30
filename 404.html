@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+<head>
+    <base href="/"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control"
+    content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>SCHUHU - 404</title>
+    <link rel="stylesheet" href="assets/css/styles.02016701.css">
+    <link rel="stylesheet" href="assets/css/suai.e36cb4d3.css">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- FAVICONS -->
+    <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="SCHUHU" />
+    <link rel="manifest" href="/assets/favicon/site.webmanifest" />
+
+    <!-- HTML Tags -->
+    <meta name="description" content="SCHUHU - 404">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:url" content="https://schuhu.liolp.ch">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SCHUHU">
+    <meta property="og:description" content="SCHUHU - 404">
+    <meta property="og:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="schuhu.liolp.ch">
+    <meta property="twitter:url" content="https://schuhu.liolp.ch">
+    <meta name="twitter:title" content="SCHUHU">
+    <meta name="twitter:description" content="SCHUHU - 404">
+    <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
+</head>
+<body>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('schuhu-theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <div class="bg-wrapper">
+        <div class="icon-grid" id="iconGrid"></div>
+    </div>
+    <script>
+        const grid = document.getElementById('iconGrid');
+        const icons = [
+        'alarm-bell', 'backpack', 'blackboard', 'clock',
+        'open-book', 'pen', 'pencil-case'
+        ];
+
+        function buildBackground() {
+            grid.innerHTML = '';
+            const rows = Math.ceil((window.innerHeight * 2) / 70);
+            const cols = Math.ceil((window.innerWidth * 2) / 70);
+
+            for (let r = 0; r < rows; r++) {
+                const row = document.createElement('div');
+                row.className = 'icon-row';
+
+                for (let c = 0; c < cols; c++) {
+                    const icon = document.createElement('span');
+                    const iconName = icons[(r + c) % icons.length];
+                    
+                    icon.className = 'icon-row-icon';
+                    icon.style.setProperty('--icon-url', `url("../../assets/img/brandIcons/${iconName}.svg")`);
+                    row.appendChild(icon);
+                }
+
+                grid.appendChild(row);
+            }
+        }
+
+        buildBackground();
+        window.addEventListener('resize', buildBackground);
+    </script>
+    <div class="container">
+        <img src="assets/img/branding/schuhu_text.svg" width="250"/>
+        <h2>!! 404 !!</h2>
+        <strong>SEITE ENTFLOGEN</strong>
+        
+        <img src="assets/img/404/02.svg" width="300" class="img404"/>
+
+        <p>Wir suchen die Seite, aber sie hat sich gut versteckt.</p>
+        <button type="button" class="btn-secondary" onclick="window.open('../dashboard', '_self')">
+            <span class="toggle-text">Zurück</span>
+        </button>
+        <footer>
+            <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>
+        <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
+    </div>
+    <script type="module">
+        import { BUILD_VERSION } from './assets/js/config.11b02e94.js';
+        const versionTags = document.querySelectorAll('[id="version-tag"]');
+        versionTags.forEach(tag => {
+            tag.innerText = 'Version ' + BUILD_VERSION;
+        });
+    </script>
+    <script>
+    document.querySelectorAll('img.img404').forEach(async (img) => {
+        const imgnbr = Math.random() < 0.5 ? "01" : "02";
+        img.setAttribute('src', `assets/img/404/${imgnbr}.svg`);
+        const response = await fetch(img.src);
+        const svgText = await response.text();
+        const parser = new DOMParser();
+        const svg = parser.parseFromString(svgText, 'image/svg+xml').querySelector('svg');
+
+        svg.setAttribute('class', img.getAttribute('class'));
+        if (img.hasAttribute('width')) {
+            svg.setAttribute('width', img.getAttribute('width'));
+        }
+        img.replaceWith(svg);
+        });
+    </script>
+</body>
+</html>

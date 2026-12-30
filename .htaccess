@@ -28,7 +28,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}\.html -f
 RewriteRule ^(.+?)/?$ $1.html [END]
 
-ErrorDocument 404 /login
+ErrorDocument 404 /404
 ErrorDocument 500 /login
 
 <IfModule mod_php.c>
