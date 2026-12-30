@@ -17,7 +17,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - Passwort zurücksetzen</title>
-    <link rel="stylesheet" href="assets/css/styles.963dcd4c.css">
+    <link rel="stylesheet" href="assets/css/styles.d0e7d4d5.css">
     <link rel="stylesheet" href="assets/css/suai.e36cb4d3.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
@@ -172,14 +172,14 @@
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
     <script type="module">
-        import { BUILD_VERSION } from './assets/js/config.d9579513.js';
+        import { BUILD_VERSION } from './assets/js/config.11b02e94.js';
         const versionTags = document.querySelectorAll('[id="version-tag"]');
         versionTags.forEach(tag => {
             tag.innerText = 'Version ' + BUILD_VERSION;
         });
     </script>
     <script type="module">
-        import { API_BASE_URL } from './assets/js/config.d9579513.js';
+        import { API_BASE_URL } from './assets/js/config.11b02e94.js';
         import { toast } from './assets/js/toasts.d0a7f3d2.js';
 
         document.getElementById('resetForm').addEventListener('submit', async function(e) {
