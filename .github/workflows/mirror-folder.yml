@@ -3,9 +3,11 @@ name: Mirror Folder Content to Another Branch
 on:
   push:
     branches:
-      - main # Der Quell-Branch
+      - main
+      - docs
     paths:
-      - 'httpdocs/**' # Der Ordner, dessen Inhalt kopiert werden soll
+      - 'httpdocs/**'
+      - '**'
 
 permissions:
   contents: write
@@ -17,14 +19,13 @@ jobs:
       deploy_sha: ${{ steps.commit_step.outputs.sha }}
 
     steps:
-      # 1. Quell-Branch auschecken
       - name: Checkout Source Branch
         uses: actions/checkout@v4
         with:
+          ref: main
           path: source-repo
           fetch-depth: 0
 
-      # 2. Ziel-Branch auschecken
       - name: Checkout Target Branch
         uses: actions/checkout@v4
         with:
@@ -32,69 +33,76 @@ jobs:
           path: target-repo
           fetch-depth: 0
 
-      # 3. Inhalt kopieren, Cache Busting anwenden und commiten
+      
       - name: Copy Content, Bust Cache, and Commit
         id: commit_step
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@https://github.com"
-          
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
           cd target-repo
-          
-          # Prüfen, ob der Branch 'deploy' auf GitHub existiert
+
+          # Deploy-Branch laden oder erstellen
           if git ls-remote --heads origin deploy | grep -q deploy; then
-            echo "Branch 'deploy' existiert. Wechsle dorthin..."
+            git fetch origin deploy
             git checkout deploy
-            # Bestehende Dateien und versteckte Dateien (.htaccess) löschen, aber .git behalten
             find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
           else
-            echo "Branch 'deploy' existiert nicht. Erstelle neuen, leeren Branch..."
             git checkout --orphan deploy
-            git rm -rf .
+            git rm -rf . || true
           fi
-          
+
           cd ..
-          
-          # Sicherheits-Check
+
+          # Hauptinhalt kopieren
           if [ ! -d "source-repo/httpdocs" ]; then
             echo "FEHLER: source-repo/httpdocs wurde nicht gefunden!"
             exit 1
           fi
-          
-          # Inhalt kopieren (inkl. versteckter Dateien wie .htaccess)
+
           cp -r source-repo/httpdocs/. target-repo/
-          
+
+          # Gesamten docs-Branch nach deploy/docs kopieren
+          git -C source-repo fetch origin docs
+
+          mkdir -p target-repo/docs
+
+          # Alten docs-Inhalt entfernen
+          find target-repo/docs -mindepth 1 -delete
+
+          # Gesamten Inhalt des docs-Branches kopieren
+          git -C source-repo archive origin/docs | tar -x -C target-repo/docs
+
           cd target-repo
-          
-          # --- CACHE BUSTING (Content Hashing) ---
+
+          # CACHE BUSTING (CSS und JS)
           echo "Starte Cache Busting für CSS und JS..."
+
           find . -type f \( -name "*.css" -o -name "*.js" \) ! -path "./.git/*" | while read -r file; do
-            # 8-stelligen MD5-Hash des Dateiinhalts berechnen
             hash=$(md5sum "$file" | cut -c1-8)
-            
+
             dir=$(dirname "$file")
             base=$(basename "$file")
             name="${base%.*}"
             ext="${base##*.}"
             new_base="${name}.${hash}.${ext}"
-            
-            # Datei umbenennen (z.B. app.min.js -> app.min.a1b2c3d4.js)
+
             mv "$file" "$dir/$new_base"
-            echo "Umbenannt: $base -> $new_base"
-            
-            # Verweise in allen HTML- und PHP-Dateien ersetzen
-            # Achtet auf Anführungszeichen oder Slashes davor, damit nicht versehentlich Teilwörter ersetzt werden
-            find . -type f \( -name "*.html" -o -name "*.php" -o -name "*.js" \) ! -path "./.git/*" -exec sed -i -E "s|([\"'/])${base}([\"'\?])|\1${new_base}\2|g" {} +
+
+            find . -type f \( -name "*.html" -o -name "*.php" -o -name "*.js" \) ! -path "./.git/*" \
+              -exec sed -i -E "s|([\"'/])${base}([\"'\?])|\1${new_base}\2|g" {} +
           done
-          # --- ENDE CACHE BUSTING ---
-          
-          # Änderungen hinzufügen und pushen
+
+          # Änderungen committen und pushen
           git add -A
+
           if git diff --staged --quiet; then
             echo "Keine Änderungen festgestellt."
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Automated deploy with cache busting"
             git push origin deploy
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
   check-and-release:
     needs: mirror
