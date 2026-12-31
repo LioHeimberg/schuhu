@@ -27,7 +27,7 @@
 
 ## What do I see here?
 
-**Coming Soon**
+**Coming Soon...**
 
 ## License
 
