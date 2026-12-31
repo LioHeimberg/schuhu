@@ -1,0 +1,125 @@
+[data-md-color-scheme="default"] {
+    /* SCHUHU Color Palette */
+    --primary-color: #354A3B;
+    --secondary-color: #B9B9A4;
+    --bg-color: #F3EFE4;
+    --accent-color: #DAA533;
+    --details-color: #77675A;
+    --areas-color: #E5DFD1;
+
+    --md-primary-fg-color: var(--primary-color);
+    --md-primary-fg-color--light: #526657;
+    --md-primary-fg-color--dark: #26372C;
+    --md-primary-bg-color: var(--bg-color);
+    --md-primary-bg-color--light: rgba(243, 239, 228, 0.7);
+
+    --md-accent-fg-color: var(--accent-color);
+    --md-accent-fg-color--transparent: rgba(218, 165, 51, 0.12);
+    --md-accent-bg-color: var(--bg-color);
+    --md-accent-bg-color--light: rgba(243, 239, 228, 0.7);
+
+    --md-default-fg-color: var(--primary-color);
+    --md-default-fg-color--light: var(--details-color);
+    --md-default-fg-color--lighter: var(--secondary-color);
+    --md-default-fg-color--lightest: rgba(119, 103, 90, 0.12);
+
+    --md-default-bg-color: var(--bg-color);
+    --md-default-bg-color--light: var(--areas-color);
+    --md-default-bg-color--lighter: rgba(229, 223, 209, 0.7);
+    --md-default-bg-color--lightest: rgba(229, 223, 209, 0.35);
+
+    --md-code-fg-color: var(--primary-color);
+    --md-code-bg-color: var(--areas-color);
+    --md-code-hl-color: var(--accent-color);
+    --md-code-hl-color--light: rgba(218, 165, 51, 0.15);
+
+    --md-typeset-color: var(--primary-color);
+    --md-typeset-a-color: var(--primary-color);
+    --md-typeset-mark-color: rgba(218, 165, 51, 0.3);
+
+    --md-typeset-table-color: rgba(119, 103, 90, 0.25);
+    --md-typeset-table-color--light: rgba(119, 103, 90, 0.08);
+
+    --md-admonition-fg-color: var(--primary-color);
+    --md-admonition-bg-color: var(--areas-color);
+
+    --md-footer-bg-color: var(--primary-color);
+    --md-footer-bg-color--dark: #26372C;
+    --md-footer-fg-color: var(--bg-color);
+    --md-footer-fg-color--light: rgba(243, 239, 228, 0.7);
+    --md-footer-fg-color--lighter: rgba(243, 239, 228, 0.45);
+}
+
+[data-md-color-scheme="slate"] {
+    --primary-color: #E0E0E0;
+    --secondary-color: #B0B0A9;
+    --bg-color: #121212;
+    --accent-color: #DAA533;
+    --details-color: #8A8A7D;
+    --areas-color: #1E1E1E;
+
+    --md-primary-fg-color: var(--areas-color);
+    --md-primary-fg-color--light: #2A2A2A;
+    --md-primary-fg-color--dark: var(--bg-color);
+    --md-primary-bg-color: var(--primary-color);
+    --md-primary-bg-color--light: rgba(224, 224, 224, 0.7);
+
+    --md-accent-fg-color: var(--accent-color);
+    --md-accent-fg-color--transparent: rgba(218, 165, 51, 0.15);
+    --md-accent-bg-color: var(--bg-color);
+    --md-accent-bg-color--light: rgba(18, 18, 18, 0.7);
+
+    --md-default-fg-color: var(--primary-color);
+    --md-default-fg-color--light: var(--secondary-color);
+    --md-default-fg-color--lighter: var(--details-color);
+    --md-default-fg-color--lightest: rgba(176, 176, 169, 0.12);
+
+    --md-default-bg-color: var(--bg-color);
+    --md-default-bg-color--light: var(--areas-color);
+    --md-default-bg-color--lighter: rgba(30, 30, 30, 0.7);
+    --md-default-bg-color--lightest: rgba(30, 30, 30, 0.4);
+
+    --md-code-fg-color: var(--primary-color);
+    --md-code-bg-color: var(--areas-color);
+    --md-code-hl-color: var(--accent-color);
+    --md-code-hl-color--light: rgba(218, 165, 51, 0.15);
+
+    --md-typeset-color: var(--primary-color);
+    --md-typeset-a-color: var(--accent-color);
+    --md-typeset-mark-color: rgba(218, 165, 51, 0.3);
+
+    --md-typeset-table-color: rgba(138, 138, 125, 0.25);
+    --md-typeset-table-color--light: rgba(138, 138, 125, 0.08);
+
+    --md-admonition-fg-color: var(--primary-color);
+    --md-admonition-bg-color: var(--areas-color);
+
+    --md-footer-bg-color: var(--areas-color);
+    --md-footer-bg-color--dark: var(--bg-color);
+    --md-footer-fg-color: var(--primary-color);
+    --md-footer-fg-color--light: var(--secondary-color);
+    --md-footer-fg-color--lighter: var(--details-color);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+    background-color: var(--areas-color);
+    border-color: var(--details-color);
+}
+
+.md-typeset table:not([class]) th {
+    background-color: var(--areas-color);
+    color: var(--primary-color);
+}
+
+.md-typeset table:not([class]) tr:nth-child(even) {
+    background-color: var(--areas-color);
+}
+
+.md-typeset blockquote {
+    border-left-color: var(--accent-color);
+}
+
+.md-typeset hr {
+    border-bottom-color: var(--details-color);
+}

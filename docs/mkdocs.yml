@@ -6,24 +6,31 @@ site_author: SCHUHU
 docs_dir: src
 site_dir: generated
 
+plugins:
+  - search
+
 theme:
   name: material
   language: en
+  font:
+    text: Outfit
+  icon:
+    repo: fontawesome/brands/github 
 
   logo: assets/logo.svg
   favicon: assets/favicon.svg
 
   palette:
     - scheme: default
-      primary: indigo
-      accent: deep-purple
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
 
     - scheme: slate
-      primary: indigo
-      accent: deep-purple
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -35,10 +42,11 @@ theme:
     - navigation.expand
     - navigation.top
     - search.highlight
+    - search.suggest
     - content.code.copy
 
-# extra_css:
-#   - stylesheets/extra.css
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
@@ -49,3 +57,4 @@ markdown_extensions:
   - md_in_html
 
 repo_url: https://github.com/LioHeimberg/schuhu
+repo_name: LioHeimberg/schuhu
