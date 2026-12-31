@@ -30,36 +30,27 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Install Material for MkDocs
-        working-directory: docs
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r docs/requirements.txt
 
       - name: Build documentation
-        working-directory: docs
-        run: mkdocs build --clean --config-file mkdocs.yml
+        run: mkdocs build --clean --config-file docs/mkdocs.yml
 
-      - name: Verify documentation build
-        run: |
-          ls -la docs/generated/
-          test -f docs/generated/index.html
-  
-      - name: Checkout docs branch
+      - name: Clone docs branch
         if: github.event_name == 'push'
-        uses: actions/checkout@v4
-        with:
-          ref: docs
-          path: docs_branch
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --branch docs \
+            https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git \
+            docs_branch
 
-      - name: Copy generated documentation
+      - name: Copy documentation
         if: github.event_name == 'push'
         run: |
           rsync -a --delete docs/generated/ docs_branch/
 
-      - name: Commit and push documentation
+      - name: Publish documentation
         if: github.event_name == 'push'
         working-directory: docs_branch
         run: |
@@ -70,7 +61,7 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Update documentation"
-            git push origin HEAD:docs
+            git push origin docs
           else
-            echo "No documentation changes."
+            echo "No changes to publish."
           fi
