@@ -44,13 +44,8 @@ For more information, see:
 ---
 
 <div align="center">
-
-### SCHUHU
-
-*Your school day. A little easier.*
-
-Made with ❤️ for the students of OS Wünnewil.
-
-© 2027 SCHUHU - IVE Project
-
+   <h3>SCHUHU</h3>
+   <p><em>Your school day. A little easier.</em></p>
+   <p>Made with ❤️ for the students of OS Wünnewil.</p>
+   <p>© 2027 SCHUHU - IVE Project</p>
 </div>
