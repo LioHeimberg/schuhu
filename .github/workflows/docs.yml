@@ -1,0 +1,56 @@
+name: Generate Documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Generate HTML from Markdown
+        uses: ldeluigi/markdown-docs@latest
+        with:
+          src: docs
+          dst: generated
+          title: Markdown Docs
+          language: en
+          icon: library
+          primary-color: indigo
+          secondary-color: indigo
+          hide-repository: false
+
+      - name: Checkout docs branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs
+          path: docs_branch
+          fetch-depth: 0
+
+      - name: Move generated docs to docs branch
+        run: |
+          rm -rf docs_branch/*
+          mv generated/* docs_branch/
+          rm -rf generated
+
+      - name: Commit generated docs
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          repository: docs_branch
+          commit_message: Update documentation
+          branch: docs
