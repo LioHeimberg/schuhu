@@ -58,11 +58,20 @@ jobs:
         run: |
           mkdir -p docs_branch
           rsync -a --delete docs/generated/ docs_branch/
-
+      
       - name: Commit generated documentation
         if: github.event_name == 'push'
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          repository: docs_branch
-          commit_message: Update documentation
-          branch: docs
+        run: |
+          cd docs_branch
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update documentation"
+            git push origin docs
+          else
+            echo "No documentation changes."
+          fi
