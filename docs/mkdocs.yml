@@ -9,6 +9,10 @@ site_dir: generated
 plugins:
   - search
 
+extra:
+  version:
+    provider: mike
+
 theme:
   name: material
   language: en
