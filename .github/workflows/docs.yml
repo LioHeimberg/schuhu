@@ -42,10 +42,10 @@ jobs:
           path: docs_branch
           fetch-depth: 0
 
-      - name: Move generated docs to docs branch
+      - name: Copy generated docs to docs branch
         run: |
           rm -rf docs_branch/*
-          mv generated/* docs_branch/
+          cp -r generated/* docs_branch/
           rm -rf generated
 
       - name: Commit generated docs
