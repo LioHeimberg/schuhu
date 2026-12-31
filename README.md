@@ -100,6 +100,12 @@ For more information, see:
 - [LICENSE](./LICENSE)
 - [BRANDING.md](./BRANDING.md)
 
+## General Information
+
+> This project is **handmade**, and the **only** part where *AI* was used is the *testing system*.
+>
+>I created the tests with the help of AI, as I currently consider testing to be a rather minor component of SCHUHU.
+
 ---
 
 <div align="center">
