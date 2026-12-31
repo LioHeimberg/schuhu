@@ -122,7 +122,7 @@
             <span class="toggle-text">Dark</span>
         </button>
         <p>Diese Seite ist im Moment noch in Arbeit.</p>
-        <p>IVE-Projekt <strong>2026</strong></p>
+        <p>IVE-Projekt <strong>2027</strong></p>
         <a href="https://lio.familieheimberg.ch">Lio Heimberg</a>
         <footer>
             <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>

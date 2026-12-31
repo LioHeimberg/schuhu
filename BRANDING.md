@@ -1,6 +1,6 @@
 # SCHUHU – Branding & Trademark Guidelines
 
-Copyright (c) 2026 SCHUHU
+Copyright (c) 2027 SCHUHU
 
 ## 1. General
 

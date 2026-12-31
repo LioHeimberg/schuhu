@@ -116,6 +116,6 @@ For more information, see:
 
 Made with ❤️ for the students of OS Wünnewil.
 
-© 2026 SCHUHU - IVE Project
+© 2027 SCHUHU - IVE Project
 
 </div>
