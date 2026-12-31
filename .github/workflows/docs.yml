@@ -44,7 +44,7 @@ jobs:
         run: |
           ls -la docs/generated/
           test -f docs/generated/index.html
-
+  
       - name: Checkout docs branch
         if: github.event_name == 'push'
         uses: actions/checkout@v4
@@ -52,18 +52,17 @@ jobs:
           ref: docs
           path: docs_branch
           fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Copy generated documentation
         if: github.event_name == 'push'
         run: |
-          mkdir -p docs_branch
           rsync -a --delete docs/generated/ docs_branch/
-      
-      - name: Commit generated documentation
-        if: github.event_name == 'push'
-        run: |
-          cd docs_branch
 
+      - name: Commit and push documentation
+        if: github.event_name == 'push'
+        working-directory: docs_branch
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
@@ -71,7 +70,7 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Update documentation"
-            git push origin docs
+            git push origin HEAD:docs
           else
             echo "No documentation changes."
           fi
