@@ -4,7 +4,7 @@ site_description: Documentation for SCHUHU
 site_author: SCHUHU
 
 docs_dir: src
-site_dir: ../generated
+site_dir: generated
 
 theme:
   name: material

@@ -40,6 +40,11 @@ jobs:
         working-directory: docs
         run: mkdocs build --clean --config-file mkdocs.yml
 
+      - name: Verify documentation build
+        run: |
+          ls -la docs/generated/
+          test -f docs/generated/index.html
+
       - name: Checkout docs branch
         if: github.event_name == 'push'
         uses: actions/checkout@v4
