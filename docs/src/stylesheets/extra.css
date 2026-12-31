@@ -1,0 +1,130 @@
+[data-md-color-scheme="default"] {
+
+    --schuhu-primary: #354A3B;
+    --schuhu-secondary: #B9B9A4;
+    --schuhu-background: #F3EFE4;
+    --schuhu-accent: #DAA533;
+    --schuhu-details: #77675A;
+    --schuhu-areas: #E5DFD1;
+
+    --md-primary-fg-color: var(--schuhu-primary);
+    --md-primary-fg-color--light: #526657;
+    --md-primary-fg-color--dark: #26372C;
+    --md-primary-bg-color: var(--schuhu-background);
+    --md-primary-bg-color--light: rgba(243, 239, 228, 0.7);
+
+    --md-accent-fg-color: var(--schuhu-accent);
+    --md-accent-fg-color--transparent: rgba(218, 165, 51, 0.12);
+    --md-accent-bg-color: var(--schuhu-background);
+    --md-accent-bg-color--light: rgba(243, 239, 228, 0.7);
+
+    --md-default-fg-color: #354A3B;
+    --md-default-fg-color--light: #77675A;
+    --md-default-fg-color--lighter: #B9B9A4;
+    --md-default-fg-color--lightest: rgba(119, 103, 90, 0.12);
+
+    --md-default-bg-color: #F3EFE4;
+    --md-default-bg-color--light: rgba(229, 223, 209, 0.7);
+    --md-default-bg-color--lighter: rgba(229, 223, 209, 0.4);
+    --md-default-bg-color--lightest: rgba(229, 223, 209, 0.2);
+
+    --md-code-fg-color: #354A3B;
+    --md-code-bg-color: #E5DFD1;
+    --md-code-bg-color--light: rgba(229, 223, 209, 0.7);
+    --md-code-bg-color--lighter: rgba(229, 223, 209, 0.3);
+
+    --md-code-hl-color: #DAA533;
+    --md-code-hl-color--light: rgba(218, 165, 51, 0.15);
+
+    --md-typeset-color: var(--md-default-fg-color);
+    --md-typeset-a-color: var(--schuhu-primary);
+    --md-typeset-mark-color: rgba(218, 165, 51, 0.3);
+
+    --md-typeset-table-color: rgba(119, 103, 90, 0.25);
+    --md-typeset-table-color--light: rgba(119, 103, 90, 0.08);
+
+    --md-admonition-fg-color: var(--schuhu-primary);
+    --md-admonition-bg-color: var(--schuhu-areas);
+
+    --md-footer-fg-color: var(--schuhu-background);
+    --md-footer-fg-color--light: rgba(243, 239, 228, 0.7);
+    --md-footer-fg-color--lighter: rgba(243, 239, 228, 0.45);
+    --md-footer-bg-color: var(--schuhu-primary);
+    --md-footer-bg-color--dark: #26372C;
+}
+
+[data-md-color-scheme="slate"] {
+
+    --schuhu-primary: #E0E0E0;
+    --schuhu-secondary: #B0B0A9;
+    --schuhu-background: #121212;
+    --schuhu-accent: #DAA533;
+    --schuhu-details: #8A8A7D;
+    --schuhu-areas: #1E1E1E;
+
+    --md-primary-fg-color: var(--schuhu-areas);
+    --md-primary-fg-color--light: #2A2A2A;
+    --md-primary-fg-color--dark: var(--schuhu-background);
+    --md-primary-bg-color: var(--schuhu-primary);
+    --md-primary-bg-color--light: rgba(224, 224, 224, 0.7);
+
+    --md-accent-fg-color: var(--schuhu-accent);
+    --md-accent-fg-color--transparent: rgba(218, 165, 51, 0.15);
+    --md-accent-bg-color: var(--schuhu-background);
+    --md-accent-bg-color--light: rgba(18, 18, 18, 0.7);
+
+    --md-default-fg-color: #E0E0E0;
+    --md-default-fg-color--light: #B0B0A9;
+    --md-default-fg-color--lighter: #8A8A7D;
+    --md-default-fg-color--lightest: rgba(176, 176, 169, 0.12);
+
+    --md-default-bg-color: #121212;
+    --md-default-bg-color--light: #1E1E1E;
+    --md-default-bg-color--lighter: rgba(30, 30, 30, 0.7);
+    --md-default-bg-color--lightest: rgba(30, 30, 30, 0.4);
+
+    --md-code-fg-color: #E0E0E0;
+    --md-code-bg-color: #1E1E1E;
+    --md-code-bg-color--light: rgba(30, 30, 30, 0.7);
+    --md-code-bg-color--lighter: rgba(30, 30, 30, 0.3);
+
+    --md-code-hl-color: #DAA533;
+    --md-code-hl-color--light: rgba(218, 165, 51, 0.15);
+
+    --md-typeset-color: var(--md-default-fg-color);
+    --md-typeset-a-color: var(--schuhu-accent);
+    --md-typeset-mark-color: rgba(218, 165, 51, 0.3);
+
+    --md-typeset-table-color: rgba(138, 138, 125, 0.25);
+    --md-typeset-table-color--light: rgba(138, 138, 125, 0.08);
+
+    --md-admonition-fg-color: var(--schuhu-primary);
+    --md-admonition-bg-color: var(--schuhu-areas);
+
+    --md-footer-fg-color: var(--schuhu-primary);
+    --md-footer-fg-color--light: var(--schuhu-secondary);
+    --md-footer-fg-color--lighter: var(--schuhu-details);
+    --md-footer-bg-color: var(--schuhu-areas);
+    --md-footer-bg-color--dark: var(--schuhu-background);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+    background-color: var(--md-admonition-bg-color);
+}
+
+.md-typeset table:not([class]) th {
+    background-color: var(--schuhu-areas);
+}
+
+.md-typeset table:not([class]) tr:nth-child(even) {
+    background-color: var(--schuhu-areas);
+}
+
+.md-typeset blockquote {
+    border-left-color: var(--schuhu-accent);
+}
+
+.md-typeset hr {
+    border-bottom-color: var(--schuhu-details);
+}
