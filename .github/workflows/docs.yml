@@ -30,38 +30,62 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Install dependencies
+      - name: Install Material for MkDocs
+        working-directory: docs
         run: |
           python -m pip install --upgrade pip
-          pip install -r docs/requirements.txt
+          pip install -r requirements.txt
 
       - name: Build documentation
-        run: mkdocs build --clean --config-file docs/mkdocs.yml
+        working-directory: docs
+        run: mkdocs build --clean --config-file mkdocs.yml
 
-      - name: Clone docs branch
+      - name: Verify documentation build
+        run: |
+          ls -la docs/generated/
+          test -f docs/generated/index.html
+  
+      
+      - name: Checkout docs branch
+        if: github.event_name == 'push'
+        uses: actions/checkout@v4
+        with:
+          ref: docs
+          path: docs_branch
+          fetch-depth: 0
+
+      - name: Copy generated documentation
         if: github.event_name == 'push'
         run: |
-          git clone --branch docs \
-            https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git \
-            docs_branch
+          rsync -a --delete --exclude='.git/' docs/generated/ docs_branch/
 
-      - name: Copy documentation
+      - name: Commit and push documentation
         if: github.event_name == 'push'
         run: |
-          rsync -a --delete docs/generated/ docs_branch/
+          # Sicherstellen, dass wir wirklich im docs-Repository arbeiten
+          test -e docs_branch/.git || {
+            echo "ERROR: Git repository in docs_branch is missing!"
+            exit 1
+          }
 
-      - name: Publish documentation
-        if: github.event_name == 'push'
-        working-directory: docs_branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REPO_ROOT=$(git -C docs_branch rev-parse --show-toplevel)
+          EXPECTED_ROOT=$(realpath docs_branch)
 
-          git add -A
+          if [ "$REPO_ROOT" != "$EXPECTED_ROOT" ]; then
+            echo "ERROR: Wrong Git repository: $REPO_ROOT"
+            exit 1
+          fi
 
-          if ! git diff --cached --quiet; then
-            git commit -m "Update documentation"
-            git push origin docs
+          echo "Publishing to: $REPO_ROOT"
+
+          git -C docs_branch config user.name "github-actions[bot]"
+          git -C docs_branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git -C docs_branch add -A
+
+          if ! git -C docs_branch diff --cached --quiet; then
+            git -C docs_branch commit -m "Update documentation"
+            git -C docs_branch push origin HEAD:refs/heads/docs
           else
-            echo "No changes to publish."
+            echo "No documentation changes."
           fi
