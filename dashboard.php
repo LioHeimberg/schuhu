@@ -17,7 +17,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - SOON TO BE!</title>
-    <link rel="stylesheet" href="../assets/css/styles.02016701.css">
+    <link rel="stylesheet" href="../assets/css/styles.7fc45183.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
@@ -93,6 +93,27 @@
             </li>
         </ul>
     </nav>
+    <nav class="mobile-footer-nav">
+        <a href="/" class="mobile-footer-link active">
+            <span class="mobile-footer-icon">⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="/karte" class="mobile-footer-link">
+            <span class="mobile-footer-icon">⌖</span>
+            <small>Noten</small>
+        </a>
+
+        <a href="/highlights" class="mobile-footer-link">
+            <span class="mobile-footer-icon">♡</span>
+            <small>Kalender</small>
+        </a>
+
+        <a href="/infos" class="mobile-footer-link">
+            <span class="mobile-footer-icon">☰</span>
+            <small>Profil</small>
+        </a>
+    </nav>
     <div class="container">
         <img src="../assets/img/branding/schuhu_text.svg" width="250"/>
         <h2>In Arbeit</h2>
@@ -107,6 +128,6 @@
             <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
-    <script type="module" src="../assets/js/main.b3f63464.js"></script>
+    <script type="module" src="../assets/js/main.a8398337.js"></script>
 </body>
 </html>

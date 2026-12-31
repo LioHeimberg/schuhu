@@ -1,5 +1,5 @@
-import { BUILD_VERSION } from './config.ecd03eb5.js';
-import { API_BASE_URL } from './config.ecd03eb5.js';
+import { BUILD_VERSION } from './config.7e13e24f.js';
+import { API_BASE_URL } from './config.7e13e24f.js';
 import { toast } from './toasts.d0a7f3d2.js';
 
 const versionTags = document.querySelectorAll('[id="version-tag"]');
@@ -136,4 +136,13 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
     if (!localStorage.getItem('schuhu-theme')) {
         setTheme(e.matches ? 'dark' : 'light');
     }
+});
+
+document.querySelectorAll(".mobile-footer-link").forEach(item => {
+  item.addEventListener("click", function () {
+    document.querySelectorAll(".mobile-footer-link")
+      .forEach(link => link.classList.remove("active"));
+
+    this.classList.add("active");
+  });
 });
