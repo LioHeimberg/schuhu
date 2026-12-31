@@ -1,0 +1,51 @@
+
+site_name: SCHUHU Docs
+site_description: Documentation for SCHUHU
+site_author: SCHUHU
+
+docs_dir: src
+site_dir: ../generated
+
+theme:
+  name: material
+  language: en
+
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep-purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - scheme: slate
+      primary: indigo
+      accent: deep-purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+# extra_css:
+#   - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - attr_list
+  - md_in_html
+
+repo_url: https://github.com/LioHeimberg/schuhu
