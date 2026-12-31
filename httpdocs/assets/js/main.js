@@ -137,3 +137,12 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
         setTheme(e.matches ? 'dark' : 'light');
     }
 });
+
+document.querySelectorAll(".mobile-footer-link").forEach(item => {
+  item.addEventListener("click", function () {
+    document.querySelectorAll(".mobile-footer-link")
+      .forEach(link => link.classList.remove("active"));
+
+    this.classList.add("active");
+  });
+});

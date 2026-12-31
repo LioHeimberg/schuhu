@@ -93,6 +93,27 @@
             </li>
         </ul>
     </nav>
+    <nav class="mobile-footer-nav">
+        <a href="/" class="mobile-footer-link active">
+            <span class="mobile-footer-icon">⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="/karte" class="mobile-footer-link">
+            <span class="mobile-footer-icon">⌖</span>
+            <small>Noten</small>
+        </a>
+
+        <a href="/highlights" class="mobile-footer-link">
+            <span class="mobile-footer-icon">♡</span>
+            <small>Kalender</small>
+        </a>
+
+        <a href="/infos" class="mobile-footer-link">
+            <span class="mobile-footer-icon">☰</span>
+            <small>Profil</small>
+        </a>
+    </nav>
     <div class="container">
         <img src="../assets/img/branding/schuhu_text.svg" width="250"/>
         <h2>In Arbeit</h2>
