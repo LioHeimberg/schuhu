@@ -44,9 +44,10 @@ jobs:
 
       - name: Copy generated docs to docs branch
         run: |
-          rm -rf docs_branch/*
-          cp -r generated/* docs_branch/
-          rm -rf generated
+          # Stelle sicher, dass docs_branch existiert
+          mkdir -p docs_branch
+          # rsync löscht Dateien im Ziel, die nicht im Quellverzeichnis liegen
+          rsync -a --delete generated/ docs_branch/
 
       - name: Commit generated docs
         uses: stefanzweifel/git-auto-commit-action@v5
