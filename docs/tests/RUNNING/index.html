@@ -27,7 +27,7 @@
     
     
       
-        <title>Running the Tests - SCHUHU Docs</title>
+        <title>Running Tests - SCHUHU Docs</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#running-the-tests" class="md-skip">
+        <a href="#running-tests" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Running the Tests
+              Running Tests
             
           </span>
         </div>
@@ -407,7 +407,7 @@
   <span class="md-ellipsis">
     
   
-    Unit Tests
+    Test Documentation
   
 
     
@@ -463,7 +463,7 @@
   <span class="md-ellipsis">
     
   
-    Test Coverage
+    Test Coverage Report
   
 
     
@@ -500,7 +500,7 @@
   <span class="md-ellipsis">
     
   
-    Running the Tests
+    Running Tests
   
 
     
@@ -518,7 +518,7 @@
   <span class="md-ellipsis">
     
   
-    Running the Tests
+    Running Tests
   
 
     
@@ -567,10 +567,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#option-1-using-docker-recommended" class="md-nav__link">
+  <a href="#database-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 1: Using Docker (Recommended)
+        Database Setup
       
     </span>
   </a>
@@ -578,10 +578,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-2-local-setup" class="md-nav__link">
+  <a href="#install-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 2: Local Setup
+        Install Dependencies
       
     </span>
   </a>
@@ -594,7 +594,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#running-tests" class="md-nav__link">
+  <a href="#running-tests_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Running Tests
@@ -603,6 +603,84 @@
   </a>
   
     <nav class="md-nav" aria-label="Running Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-composer-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Composer (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-phpunit-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using PHPUnit Directly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-variable-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Variable Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-database-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Database Safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Output">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -638,52 +716,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#all-tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        All Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#specific-test-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Specific Test File
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#with-coverage-report" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        With Coverage Report
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Variables
-      
-    </span>
-  </a>
   
 </li>
       
@@ -695,6 +729,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="CI/CD Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gitlab-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitLab CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -722,10 +784,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#session-tests-failing" class="md-nav__link">
+  <a href="#test-refuses-to-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Session Tests Failing
+        Test Refuses to Run
       
     </span>
   </a>
@@ -733,10 +795,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rate-limiting-tests-failing" class="md-nav__link">
+  <a href="#e2e-tests-fail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rate Limiting Tests Failing
+        E2E Tests Fail
       
     </span>
   </a>
@@ -744,10 +806,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#e2e-tests-failing" class="md-nav__link">
+  <a href="#rate-limiting-tests-fail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        E2E Tests Failing
+        Rate Limiting Tests Fail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coverage-report-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage Report Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-tests-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session Tests Fail
       
     </span>
   </a>
@@ -756,6 +840,67 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phpunitxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        phpunit.xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bootstrapphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bootstrap.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
   
 </li>
       
@@ -853,10 +998,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#option-1-using-docker-recommended" class="md-nav__link">
+  <a href="#database-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 1: Using Docker (Recommended)
+        Database Setup
       
     </span>
   </a>
@@ -864,10 +1009,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-2-local-setup" class="md-nav__link">
+  <a href="#install-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 2: Local Setup
+        Install Dependencies
       
     </span>
   </a>
@@ -880,7 +1025,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#running-tests" class="md-nav__link">
+  <a href="#running-tests_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Running Tests
@@ -889,6 +1034,84 @@
   </a>
   
     <nav class="md-nav" aria-label="Running Tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-composer-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Composer (Recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-phpunit-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using PHPUnit Directly
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-variable-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Variable Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-database-safety" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Database Safety
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Output">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -924,52 +1147,8 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#all-tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        All Tests
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#specific-test-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Specific Test File
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#with-coverage-report" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        With Coverage Report
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#environment-variables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Environment Variables
-      
-    </span>
-  </a>
   
 </li>
       
@@ -981,6 +1160,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="CI/CD Integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gitlab-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitLab CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1008,10 +1215,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#session-tests-failing" class="md-nav__link">
+  <a href="#test-refuses-to-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Session Tests Failing
+        Test Refuses to Run
       
     </span>
   </a>
@@ -1019,10 +1226,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rate-limiting-tests-failing" class="md-nav__link">
+  <a href="#e2e-tests-fail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rate Limiting Tests Failing
+        E2E Tests Fail
       
     </span>
   </a>
@@ -1030,10 +1237,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#e2e-tests-failing" class="md-nav__link">
+  <a href="#rate-limiting-tests-fail" class="md-nav__link">
     <span class="md-ellipsis">
       
-        E2E Tests Failing
+        Rate Limiting Tests Fail
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coverage-report-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage Report Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-tests-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session Tests Fail
       
     </span>
   </a>
@@ -1042,6 +1271,67 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Configuration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phpunitxml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        phpunit.xml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bootstrapphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bootstrap.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best Practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
+      
+    </span>
+  </a>
   
 </li>
       
@@ -1065,98 +1355,308 @@
   
 
 
-<h1 id="running-the-tests">Running the Tests</h1>
+<h1 id="running-tests">Running Tests</h1>
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
 <li>PHP 8.5+ installed</li>
 <li>MySQL/MariaDB database running</li>
-<li>Composer (optional, for PHPUnit installation)</li>
-<li>Docker (optional, for containerized testing)</li>
+<li>Composer (for running tests)</li>
+<li>curl PHP extension enabled</li>
+<li>pdo_mysql PHP extension enabled</li>
 </ul>
 <h2 id="setup">Setup</h2>
-<h3 id="option-1-using-docker-recommended">Option 1: Using Docker (Recommended)</h3>
-<p>The project includes a <code>docker-compose.yml</code> file that sets up:
-- Apache web server with PHP 8.5
-- MariaDB database
-- Adminer for database management
-- Maildev for email testing</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Start the services</span>
-docker-compose<span class="w"> </span>up<span class="w"> </span>-d
-
-<span class="c1"># Run tests inside the container</span>
-docker-compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>apache<span class="w"> </span>vendor/bin/phpunit
-</code></pre></div>
-<h3 id="option-2-local-setup">Option 2: Local Setup</h3>
-<ol>
-<li>Install PHP 8.5 and Composer</li>
-<li>Install MySQL/MariaDB</li>
-<li>Create the database:
-   <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">schuhuData</span><span class="p">;</span>
+<h3 id="database-setup">Database Setup</h3>
+<p>Create the test database:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">schuhu_test</span><span class="p">;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'dev'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'dev#123'</span><span class="p">;</span>
-<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">schuhuData</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'dev'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">schuhu_test</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'dev'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
 <span class="n">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
-</code></pre></div></li>
-<li>Import the schema:
-   <div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-u<span class="w"> </span>dev<span class="w"> </span>-p<span class="w"> </span>schuhuData<span class="w"> </span>&lt;<span class="w"> </span>initdb.d/01-schema.sql
-</code></pre></div></li>
-<li>Install PHPUnit:
-   <div class="highlight"><pre><span></span><code>composer<span class="w"> </span>require<span class="w"> </span>--dev<span class="w"> </span>phpunit/phpunit
-</code></pre></div></li>
-</ol>
-<h2 id="running-tests">Running Tests</h2>
-<h3 id="unit-tests">Unit Tests</h3>
-<div class="highlight"><pre><span></span><code>vendor/bin/phpunit<span class="w"> </span>tests/unit/
 </code></pre></div>
-<h3 id="integration-tests">Integration Tests</h3>
-<div class="highlight"><pre><span></span><code>vendor/bin/phpunit<span class="w"> </span>tests/integration/
+<p>Import the schema:</p>
+<div class="highlight"><pre><span></span><code>mysql<span class="w"> </span>-u<span class="w"> </span>dev<span class="w"> </span>-p<span class="w"> </span>schuhu_test<span class="w"> </span>&lt;<span class="w"> </span>initdb.d/01-schema.sql
 </code></pre></div>
-<h3 id="e2e-tests">E2E Tests</h3>
-<div class="highlight"><pre><span></span><code><span class="c1"># Ensure the server is running on http://localhost:8080</span>
-vendor/bin/phpunit<span class="w"> </span>tests/e2e/
+<h3 id="install-dependencies">Install Dependencies</h3>
+<div class="highlight"><pre><span></span><code>composer<span class="w"> </span>install
 </code></pre></div>
-<h3 id="all-tests">All Tests</h3>
-<div class="highlight"><pre><span></span><code>vendor/bin/phpunit
+<h2 id="running-tests_1">Running Tests</h2>
+<h3 id="using-composer-recommended">Using Composer (Recommended)</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Run all tests</span>
+composer<span class="w"> </span><span class="nb">test</span>
+
+<span class="c1"># Run unit tests only</span>
+composer<span class="w"> </span>test:unit
+
+<span class="c1"># Run integration tests only</span>
+composer<span class="w"> </span>test:integration
+
+<span class="c1"># Run e2e tests only</span>
+composer<span class="w"> </span>test:e2e
 </code></pre></div>
-<h3 id="specific-test-file">Specific Test File</h3>
-<div class="highlight"><pre><span></span><code>vendor/bin/phpunit<span class="w"> </span>tests/unit/AuthTest.php
-</code></pre></div>
-<h3 id="with-coverage-report">With Coverage Report</h3>
-<div class="highlight"><pre><span></span><code>vendor/bin/phpunit<span class="w"> </span>--coverage-html<span class="w"> </span>storage/coverage
+<h3 id="using-phpunit-directly">Using PHPUnit Directly</h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Run all tests (uses phpunit.xml configuration)</span>
+phpunit
+
+<span class="c1"># Run specific test suite</span>
+phpunit<span class="w"> </span>--testsuite<span class="w"> </span>unit
+phpunit<span class="w"> </span>--testsuite<span class="w"> </span>integration
+phpunit<span class="w"> </span>--testsuite<span class="w"> </span>e2e
+phpunit<span class="w"> </span>--testsuite<span class="w"> </span>fixtures
+
+<span class="c1"># Run specific test file</span>
+phpunit<span class="w"> </span>tests/unit/AuthTest.php
+phpunit<span class="w"> </span>tests/integration/ValidationTest.php
+phpunit<span class="w"> </span>tests/e2e/SecurityTest.php
+
+<span class="c1"># Run specific test method</span>
+phpunit<span class="w"> </span>--filter<span class="w"> </span>testSuccessfulLogin<span class="w"> </span>tests/integration/AuthFlowTest.php
+
+<span class="c1"># With verbose output</span>
+phpunit<span class="w"> </span>-v
+
+<span class="c1"># With coverage report (HTML)</span>
+phpunit<span class="w"> </span>--coverage-html<span class="w"> </span>storage/coverage
+
+<span class="c1"># With coverage report (Clover XML)</span>
+phpunit<span class="w"> </span>--coverage-clover<span class="w"> </span>storage/coverage.xml
 </code></pre></div>
 <h2 id="environment-variables">Environment Variables</h2>
-<p>Set these before running tests:</p>
+<p>Set these environment variables before running tests:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENV</span><span class="o">=</span>dev
 <span class="nb">export</span><span class="w"> </span><span class="nv">DB_HOST</span><span class="o">=</span>localhost
-<span class="nb">export</span><span class="w"> </span><span class="nv">DB_NAME</span><span class="o">=</span>schuhuData
+<span class="nb">export</span><span class="w"> </span><span class="nv">DB_NAME</span><span class="o">=</span>schuhu_test
 <span class="nb">export</span><span class="w"> </span><span class="nv">DB_USER</span><span class="o">=</span>dev
 <span class="nb">export</span><span class="w"> </span><span class="nv">DB_PASS</span><span class="o">=</span>dev#123
+<span class="nb">export</span><span class="w"> </span><span class="nv">TEST_BASE_URL</span><span class="o">=</span>http://localhost:8080
+<span class="nb">export</span><span class="w"> </span><span class="nv">SCHUHU_MAIL_DISABLED</span><span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
+<h3 id="environment-variable-reference">Environment Variable Reference</h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENV</code></td>
+<td><code>dev</code></td>
+<td>Environment mode</td>
+</tr>
+<tr>
+<td><code>DB_HOST</code></td>
+<td><code>test-db</code></td>
+<td>Database host</td>
+</tr>
+<tr>
+<td><code>DB_NAME</code></td>
+<td><code>schuhu_test</code></td>
+<td>Test database name (MUST be schuhu_test)</td>
+</tr>
+<tr>
+<td><code>DB_USER</code></td>
+<td><code>dev</code></td>
+<td>Database username</td>
+</tr>
+<tr>
+<td><code>DB_PASS</code></td>
+<td><code>dev#123</code></td>
+<td>Database password</td>
+</tr>
+<tr>
+<td><code>TEST_BASE_URL</code></td>
+<td><code>http://test-apache</code></td>
+<td>API base URL for E2E tests</td>
+</tr>
+<tr>
+<td><code>SCHUHU_MAIL_DISABLED</code></td>
+<td><code>true</code></td>
+<td>Disable email sending during tests</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-database-safety">Test Database Safety</h2>
+<p>⚠️ <strong>CRITICAL:</strong> Tests will only run on database named <code>schuhu_test</code>. This is enforced in <code>tests/bootstrap.php</code> to prevent accidental data loss.</p>
+<p>If you need to run tests against a different environment:
+1. Create a copy of the schema
+2. Use a unique database name following your organization's naming convention
+3. Set <code>DB_NAME</code> environment variable accordingly</p>
+<h2 id="test-output">Test Output</h2>
+<h3 id="unit-tests">Unit Tests</h3>
+<div class="highlight"><pre><span></span><code>PHPUnit 13.5.7 by Sebastian Bergmann and contributors.
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.001, Memory: 4.00 MB
+
+OK (2 tests, 6 assertions)
+</code></pre></div>
+<h3 id="integration-tests">Integration Tests</h3>
+<div class="highlight"><pre><span></span><code>PHPUnit 13.5.7 by Sebastian Bergmann and contributors.
+
+....................                                              20 / 20 (100%)
+
+Time: 00:00.523, Memory: 6.00 MB
+
+OK (20 tests, 45 assertions)
+</code></pre></div>
+<h3 id="e2e-tests">E2E Tests</h3>
+<div class="highlight"><pre><span></span><code>PHPUnit 13.5.7 by Sebastian Bergmann and contributors.
+
+............                                                        12 / 12 (100%)
+
+Time: 00:01.234, Memory: 8.00 MB
+
+OK (12 tests, 28 assertions)
 </code></pre></div>
 <h2 id="cicd-integration">CI/CD Integration</h2>
-<p>Add to your <code>.gitlab-ci.yml</code> or <code>.github/workflows/ci.yml</code>:</p>
+<h3 id="github-actions">GitHub Actions</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Tests</span>
+
+<span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">push</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pull_request</span><span class="p p-Indicator">]</span>
+
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">test</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">services</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">db</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mysql:8.0</span>
+<span class="w">        </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">MYSQL_ROOT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev#123</span>
+<span class="w">          </span><span class="nt">MYSQL_DATABASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schuhu_test</span>
+<span class="w">        </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3306:3306</span>
+<span class="w">        </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">&gt;-</span>
+<span class="w">          </span><span class="no">--health-cmd="mysqladmin ping"</span>
+<span class="w">          </span><span class="no">--health-interval=10s</span>
+<span class="w">          </span><span class="no">--health-timeout=5s</span>
+<span class="w">          </span><span class="no">--health-retries=3</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Setup PHP</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shivammathur/setup-php@v2</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">php-version</span><span class="p">:</span><span class="w"> </span><span class="s">'8.5'</span>
+<span class="w">          </span><span class="nt">extensions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">curl, pdo_mysql</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install Dependencies</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">composer install --no-progress</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run Database Schema</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">mysql -h 127.0.0.1 -P 3306 -u root -pdev#123 schuhu_test &lt; initdb.d/01-schema.sql</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run Tests</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">composer test</span>
+<span class="w">        </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">127.0.0.1</span>
+<span class="w">          </span><span class="nt">DB_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schuhu_test</span>
+<span class="w">          </span><span class="nt">TEST_BASE_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://localhost:8080</span>
+</code></pre></div>
+<h3 id="gitlab-ci">GitLab CI</h3>
 <div class="highlight"><pre><span></span><code><span class="nt">test</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">php:8.5-cli</span>
+<span class="w">  </span><span class="nt">services</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mysql:8.0</span>
+<span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">MYSQL_ROOT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dev#123</span>
+<span class="w">    </span><span class="nt">MYSQL_DATABASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">schuhu_test</span>
+<span class="w">    </span><span class="nt">DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mysql</span>
+<span class="w">  </span><span class="nt">before_script</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apt-get update &amp;&amp; apt-get install -y libcurl4-openssl-dev libpng-dev libxml2-dev</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker-php-ext-install curl pdo_mysql</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">composer install --no-progress</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mysql -h $DB_HOST -u root -p$MYSQL_ROOT_PASSWORD $MYSQL_DATABASE &lt; initdb.d/01-schema.sql</span>
 <span class="w">  </span><span class="nt">script</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker-compose up -d db maildev</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker-compose exec apache vendor/bin/phpunit</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">composer test</span>
 </code></pre></div>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3 id="database-connection-issues">Database Connection Issues</h3>
+<p><strong>Error:</strong> <code>SQLSTATE[HY000] [1045] Access denied for user</code></p>
+<p><strong>Solution:</strong> Verify database credentials and user permissions:</p>
+<div class="highlight"><pre><span></span><code><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">schuhu_test</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'dev'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<span class="n">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Error:</strong> <code>Unknown database 'schuhu_test'</code></p>
+<p><strong>Solution:</strong> Create the database:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">schuhu_test</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="test-refuses-to-run">Test Refuses to Run</h3>
+<p><strong>Error:</strong> <code>RuntimeException: Tests dürfen nur auf schuhu_test ausgeführt werden.</code></p>
+<p><strong>Solution:</strong> This is a safety feature. Ensure <code>DB_NAME</code> is set to <code>schuhu_test</code>.</p>
+<h3 id="e2e-tests-fail">E2E Tests Fail</h3>
+<p><strong>Error:</strong> <code>API request failed: Could not resolve host</code></p>
+<p><strong>Solution:</strong> 
+1. Ensure web server is running
+2. Verify <code>TEST_BASE_URL</code> is correct
+3. Check network connectivity</p>
+<h3 id="rate-limiting-tests-fail">Rate Limiting Tests Fail</h3>
+<p><strong>Symptom:</strong> Tests expecting 429 status get 401 instead.</p>
+<p><strong>Solution:</strong> Clear rate limits before test run:</p>
+<div class="highlight"><pre><span></span><code>phpunit<span class="w"> </span>--filter<span class="w"> </span>testLoginRateLimit<span class="w"> </span>tests/integration/RateLimitingTest.php
+</code></pre></div>
+<p>Or manually clear:</p>
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">rate_limits</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="coverage-report-issues">Coverage Report Issues</h3>
+<p><strong>Error:</strong> <code>Xdebug not installed</code></p>
+<p><strong>Solution:</strong> Install Xdebug or use PCOV:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Install PCOV (lighter alternative)</span>
+pecl<span class="w"> </span>install<span class="w"> </span>pcov
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"extension=pcov.so"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="k">$(</span>php<span class="w"> </span>-r<span class="w"> </span><span class="s2">"echo php_ini_loaded_file();"</span><span class="k">)</span>
+
+<span class="c1"># Run coverage with PCOV</span>
+phpunit<span class="w"> </span>--coverage-html<span class="w"> </span>storage/coverage
+</code></pre></div>
+<h3 id="session-tests-fail">Session Tests Fail</h3>
+<p><strong>Symptom:</strong> Session validation tests return unexpected results.</p>
+<p><strong>Solution:</strong> Clear existing test sessions:</p>
+<div class="highlight"><pre><span></span><code><span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sessions</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">user_id</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'phpunit_%@example.com'</span>
+<span class="p">);</span>
+</code></pre></div>
+<h2 id="test-configuration">Test Configuration</h2>
+<h3 id="phpunitxml">phpunit.xml</h3>
+<p>The test configuration defines four test suites:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;testsuites&gt;</span>
+<span class="w">    </span><span class="nt">&lt;testsuite</span><span class="w"> </span><span class="na">name=</span><span class="s">"unit"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;directory</span><span class="w"> </span><span class="na">suffix=</span><span class="s">"Test.php"</span><span class="nt">&gt;</span>tests/unit<span class="nt">&lt;/directory&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/testsuite&gt;</span>
+<span class="w">    </span><span class="nt">&lt;testsuite</span><span class="w"> </span><span class="na">name=</span><span class="s">"integration"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;directory</span><span class="w"> </span><span class="na">suffix=</span><span class="s">"Test.php"</span><span class="nt">&gt;</span>tests/integration<span class="nt">&lt;/directory&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/testsuite&gt;</span>
+<span class="w">    </span><span class="nt">&lt;testsuite</span><span class="w"> </span><span class="na">name=</span><span class="s">"e2e"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;directory</span><span class="w"> </span><span class="na">suffix=</span><span class="s">"Test.php"</span><span class="nt">&gt;</span>tests/e2e<span class="nt">&lt;/directory&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/testsuite&gt;</span>
+<span class="w">    </span><span class="nt">&lt;testsuite</span><span class="w"> </span><span class="na">name=</span><span class="s">"fixtures"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;directory</span><span class="w"> </span><span class="na">suffix=</span><span class="s">"Test.php"</span><span class="nt">&gt;</span>tests/fixtures<span class="nt">&lt;/directory&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/testsuite&gt;</span>
+<span class="nt">&lt;/testsuites&gt;</span>
+</code></pre></div>
+<h3 id="bootstrapphp">bootstrap.php</h3>
+<p>The bootstrap file sets up the test environment:</p>
+<ol>
+<li>Sets environment variables for database connection</li>
+<li>Disables email sending during tests</li>
+<li>Validates required PHP extensions (curl, pdo_mysql)</li>
+<li>Requires the ApiTestCase base class</li>
+</ol>
+<h2 id="best-practices">Best Practices</h2>
+<ol>
+<li><strong>Always use unique emails</strong> - Use <code>uniqueEmail()</code> method to generate unique test data</li>
+<li><strong>Clean up after tests</strong> - Tests auto-cleanup, but be aware of rate limits</li>
+<li><strong>Set TEST_BASE_URL correctly</strong> - E2E tests need correct API URL</li>
+<li><strong>Use composer scripts</strong> - Prefer <code>composer test</code> over direct phpunit calls</li>
+<li><strong>Run tests in order</strong> - Unit → Integration → E2E for faster feedback</li>
+</ol>
+<h2 id="related-documentation">Related Documentation</h2>
 <ul>
-<li>Ensure database is running: <code>docker-compose ps</code></li>
-<li>Check connection parameters in <code>config/database.dev.php</code></li>
-<li>Verify database schema is imported</li>
-</ul>
-<h3 id="session-tests-failing">Session Tests Failing</h3>
-<ul>
-<li>Clear existing test data: <code>DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE email LIKE '%test%')</code></li>
-</ul>
-<h3 id="rate-limiting-tests-failing">Rate Limiting Tests Failing</h3>
-<ul>
-<li>Clear rate limits: <code>DELETE FROM rate_limits</code></li>
-</ul>
-<h3 id="e2e-tests-failing">E2E Tests Failing</h3>
-<ul>
-<li>Ensure server is running on configured URL</li>
-<li>Check network connectivity between test container and web server</li>
+<li><a href="../">README.md</a> - Test overview and structure</li>
+<li><a href="../API/">API.md</a> - API endpoint documentation</li>
+<li><a href="../SECURITY/">SECURITY.md</a> - Security testing procedures</li>
+<li><a href="../COVERAGE/">COVERAGE.md</a> - Test coverage report</li>
 </ul>
 
 

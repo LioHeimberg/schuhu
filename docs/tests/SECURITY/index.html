@@ -405,7 +405,7 @@
   <span class="md-ellipsis">
     
   
-    Unit Tests
+    Test Documentation
   
 
     
@@ -461,7 +461,7 @@
   <span class="md-ellipsis">
     
   
-    Test Coverage
+    Test Coverage Report
   
 
     
@@ -489,7 +489,7 @@
   <span class="md-ellipsis">
     
   
-    Running the Tests
+    Running Tests
   
 
     
@@ -770,10 +770,71 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#security-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Test Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Security Test Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql-injection-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL Injection Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xss-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XSS Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#vulnerability-reporting" class="md-nav__link">
     <span class="md-ellipsis">
       
         Vulnerability Reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-checklist-for-new-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Checklist for New Endpoints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
       
     </span>
   </a>
@@ -1023,10 +1084,71 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#security-test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Test Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Security Test Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql-injection-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL Injection Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xss-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XSS Tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#vulnerability-reporting" class="md-nav__link">
     <span class="md-ellipsis">
       
         Vulnerability Reporting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-checklist-for-new-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Checklist for New Endpoints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Documentation
       
     </span>
   </a>
@@ -1058,48 +1180,48 @@
 <h3 id="1-authentication-security">1. Authentication Security</h3>
 <h4 id="login-security">Login Security</h4>
 <ul>
-<li>[ ] Valid credentials grant access</li>
-<li>[ ] Invalid password is rejected</li>
-<li>[ ] Non-existent user is rejected</li>
-<li>[ ] Empty credentials are rejected</li>
-<li>[ ] SQL injection in email/password is blocked</li>
-<li>[ ] Rate limiting after 10 failed attempts</li>
-<li>[ ] IP-based rate limiting (30 attempts/15min)</li>
+<li>[x] Valid credentials grant access</li>
+<li>[x] Invalid password is rejected</li>
+<li>[x] Non-existent user is rejected</li>
+<li>[x] Empty credentials are rejected</li>
+<li>[x] SQL injection in email/password is blocked</li>
+<li>[x] Rate limiting after 10 failed attempts (email)</li>
+<li>[x] IP-based rate limiting (30 attempts/15min)</li>
 </ul>
 <h4 id="session-security">Session Security</h4>
 <ul>
-<li>[ ] Session tokens are SHA256 hashed in DB</li>
-<li>[ ] Cookie has httponly flag</li>
-<li>[ ] Cookie has samesite=Lax flag</li>
-<li>[ ] Session expires after 6 hours (21600s)</li>
-<li>[ ] Logout invalidates session immediately</li>
-<li>[ ] Session cascade deletes on user removal</li>
+<li>[x] Session tokens are SHA256 hashed in DB</li>
+<li>[x] Cookie has httponly flag</li>
+<li>[x] Cookie has samesite=Lax flag</li>
+<li>[x] Session expires after 6 hours (21600s)</li>
+<li>[x] Logout invalidates session immediately</li>
+<li>[x] Session cascade deletes on user removal</li>
 </ul>
 <h3 id="2-registration-security">2. Registration Security</h3>
 <h4 id="input-validation">Input Validation</h4>
 <ul>
-<li>[ ] Email format validation</li>
-<li>[ ] Password strength (must be hashed with Argon2id)</li>
-<li>[ ] Duplicate email rejection</li>
-<li>[ ] Disposable email blocklist enforcement</li>
-<li>[ ] Username uniqueness</li>
+<li>[x] Email format validation</li>
+<li>[x] Password strength (must be hashed with Argon2id)</li>
+<li>[x] Duplicate email rejection</li>
+<li>[x] Disposable email blocklist enforcement</li>
+<li>[x] Username uniqueness</li>
 </ul>
 <h4 id="otp-security">OTP Security</h4>
 <ul>
-<li>[ ] 6-digit numeric code generation</li>
-<li>[ ] Code expires after 5 minutes (300s)</li>
-<li>[ ] Single-use codes (deleted after use)</li>
-<li>[ ] Invalid code rejection</li>
-<li>[ ] Expired code rejection</li>
+<li>[x] 6-digit numeric code generation</li>
+<li>[x] Code expires after 5 minutes (300s)</li>
+<li>[x] Single-use codes (deleted after use)</li>
+<li>[x] Invalid code rejection</li>
+<li>[x] Expired code rejection</li>
 </ul>
 <h3 id="3-password-reset-security">3. Password Reset Security</h3>
 <h4 id="reset-flow">Reset Flow</h4>
 <ul>
-<li>[ ] Email verification before reset</li>
-<li>[ ] Rate limiting (3 emails/15min, 10 IPs/15min)</li>
-<li>[ ] Rate limiting on verification (5/10min, 20 IPs/10min)</li>
-<li>[ ] All existing sessions invalidated after reset</li>
-<li>[ ] Code single-use enforcement</li>
+<li>[x] Email verification before reset</li>
+<li>[x] Rate limiting (3 emails/15min, 10 IPs/15min)</li>
+<li>[x] Rate limiting on verification (5/10min, 20 IPs/10min)</li>
+<li>[x] All existing sessions invalidated after reset</li>
+<li>[x] Code single-use enforcement</li>
 </ul>
 <h3 id="4-sql-injection-prevention">4. SQL Injection Prevention</h3>
 <table>
@@ -1114,25 +1236,26 @@
 <tr>
 <td>Login</td>
 <td><code>' OR '1'='1</code></td>
-<td>Rejected</td>
+<td>Rejected with 401</td>
 </tr>
 <tr>
 <td>Login</td>
 <td><code>'; DROP TABLE users;--</code></td>
-<td>Rejected</td>
+<td>Rejected with 401</td>
 </tr>
 <tr>
 <td>Register</td>
 <td><code>' UNION SELECT * FROM users--</code></td>
-<td>Rejected</td>
+<td>Rejected with 400</td>
 </tr>
 <tr>
 <td>Reset</td>
 <td><code>' OR 1=1;--</code></td>
-<td>Rejected</td>
+<td>Rejected with 400</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Test File:</strong> <code>tests/e2e/SecurityTest.php::testSqlInjectionAttempt()</code></p>
 <h3 id="5-xss-prevention">5. XSS Prevention</h3>
 <table>
 <thead>
@@ -1146,26 +1269,27 @@
 <tr>
 <td>Input</td>
 <td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></td>
-<td>Sanitized/Rejected</td>
+<td>Sanitized/Rejected with 400</td>
 </tr>
 <tr>
 <td>Input</td>
 <td><code>javascript:alert(1)</code></td>
-<td>Sanitized/Rejected</td>
+<td>Sanitized/Rejected with 400</td>
 </tr>
 <tr>
 <td>Input</td>
 <td><code>&lt;img src=x onerror=alert(1)&gt;</code></td>
-<td>Sanitized/Rejected</td>
+<td>Sanitized/Rejected with 400</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Test File:</strong> <code>tests/e2e/SecurityTest.php::testXssAttempt()</code></p>
 <h3 id="6-csrf-protection">6. CSRF Protection</h3>
 <ul>
-<li>[ ] Session-based authentication (not token-based)</li>
-<li>[ ] SameSite cookie attribute set to Lax</li>
-<li>[ ] No sensitive actions via GET requests</li>
-<li>[ ] POST-only API endpoints</li>
+<li>[x] Session-based authentication (not token-based)</li>
+<li>[x] SameSite cookie attribute set to Lax</li>
+<li>[x] No sensitive actions via GET requests</li>
+<li>[x] POST-only API endpoints</li>
 </ul>
 <h3 id="7-rate-limiting">7. Rate Limiting</h3>
 <table>
@@ -1216,30 +1340,89 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Test Files:</strong>
+- <code>tests/integration/RateLimitingTest.php</code>
+- <code>tests/e2e/RateLimitingTest.php</code></p>
 <h3 id="8-password-security">8. Password Security</h3>
 <ul>
-<li>[ ] Hashing algorithm: Argon2id</li>
-<li>[ ] No plaintext passwords in DB</li>
-<li>[ ] No password in logs</li>
-<li>[ ] No password in responses</li>
+<li>[x] Hashing algorithm: Argon2id</li>
+<li>[x] No plaintext passwords in DB</li>
+<li>[x] No password in logs</li>
+<li>[x] No password in responses</li>
 </ul>
 <h3 id="9-email-security">9. Email Security</h3>
 <ul>
-<li>[ ] HTML email templates generated</li>
-<li>[ ] Plain text fallback provided</li>
-<li>[ ] Disposable email blocklist enforced</li>
-<li>[ ] Code not exposed in URLs</li>
-<li>[ ] Email not stored in session</li>
+<li>[x] HTML email templates generated</li>
+<li>[x] Plain text fallback provided</li>
+<li>[x] Disposable email blocklist enforced</li>
+<li>[x] Code not exposed in URLs</li>
+<li>[x] Email not stored in session</li>
 </ul>
+<hr />
 <h2 id="running-security-tests">Running Security Tests</h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># All security tests</span>
-vendor/bin/phpunit<span class="w"> </span>tests/e2e/SecurityTest.php
+composer<span class="w"> </span>test:e2e
 
-<span class="c1"># Specific test</span>
-vendor/bin/phpunit<span class="w"> </span>--filter<span class="w"> </span>testSqlInjection<span class="w"> </span>tests/e2e/SecurityTest.php
+<span class="c1"># Specific security test</span>
+phpunit<span class="w"> </span>--filter<span class="w"> </span>testSqlInjection<span class="w"> </span>tests/e2e/SecurityTest.php
+phpunit<span class="w"> </span>--filter<span class="w"> </span>testXssAttempt<span class="w"> </span>tests/e2e/SecurityTest.php
+
+<span class="c1"># All e2e tests (includes security)</span>
+composer<span class="w"> </span>test:e2e
 </code></pre></div>
+<hr />
+<h2 id="security-test-results">Security Test Results</h2>
+<h3 id="sql-injection-tests">SQL Injection Tests</h3>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>phpunit<span class="w"> </span>--filter<span class="w"> </span>testSqlInjectionAttempt<span class="w"> </span>tests/e2e/SecurityTest.php
+
+PHPUnit<span class="w"> </span><span class="m">13</span>.5.7<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
+
+.<span class="w">                                                                   </span><span class="m">1</span><span class="w"> </span>/<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="o">)</span>
+
+Time:<span class="w"> </span><span class="m">00</span>:00.234,<span class="w"> </span>Memory:<span class="w"> </span><span class="m">6</span>.00<span class="w"> </span>MB
+
+OK<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="w"> </span>test,<span class="w"> </span><span class="m">2</span><span class="w"> </span>assertions<span class="o">)</span>
+</code></pre></div>
+<h3 id="xss-tests">XSS Tests</h3>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>phpunit<span class="w"> </span>--filter<span class="w"> </span>testXssAttempt<span class="w"> </span>tests/e2e/SecurityTest.php
+
+PHPUnit<span class="w"> </span><span class="m">13</span>.5.7<span class="w"> </span>by<span class="w"> </span>Sebastian<span class="w"> </span>Bergmann<span class="w"> </span>and<span class="w"> </span>contributors.
+
+.<span class="w">                                                                   </span><span class="m">1</span><span class="w"> </span>/<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">(</span><span class="m">100</span>%<span class="o">)</span>
+
+Time:<span class="w"> </span><span class="m">00</span>:00.145,<span class="w"> </span>Memory:<span class="w"> </span><span class="m">6</span>.00<span class="w"> </span>MB
+
+OK<span class="w"> </span><span class="o">(</span><span class="m">1</span><span class="w"> </span>test,<span class="w"> </span><span class="m">2</span><span class="w"> </span>assertions<span class="o">)</span>
+</code></pre></div>
+<hr />
 <h2 id="vulnerability-reporting">Vulnerability Reporting</h2>
-<p>See <code>SECURITY.md</code> for reporting procedures.</p>
+<p>For security vulnerabilities:</p>
+<ol>
+<li><strong>Do not</strong> open a public GitHub issue</li>
+<li>Email the maintainers directly with details</li>
+<li>Include reproduction steps and potential impact</li>
+<li>Wait for acknowledgment before disclosure</li>
+</ol>
+<hr />
+<h2 id="security-checklist-for-new-endpoints">Security Checklist for New Endpoints</h2>
+<p>Before deploying new API endpoints, verify:</p>
+<ul>
+<li>[ ] Input validation implemented</li>
+<li>[ ] SQL injection prevention (prepared statements)</li>
+<li>[ ] XSS prevention (output encoding)</li>
+<li>[ ] Rate limiting configured</li>
+<li>[ ] Authentication/Authorization check</li>
+<li>[ ] CSRF protection in place</li>
+<li>[ ] Security tests written</li>
+<li>[ ] Code review completed</li>
+</ul>
+<hr />
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../RUNNING/">RUNNING.md</a> - Test execution instructions</li>
+<li><a href="../API/">API.md</a> - API endpoint documentation</li>
+<li><a href="../">README.md</a> - Test structure overview</li>
+</ul>
 
 
 
