@@ -62,7 +62,7 @@ But first, there's a lot to figure out.
 #### Todo:
 
 - [ ] Define the final feature set based on student feedback
-- [ ] Create the visual identity and branding
+- [x] Create the visual identity and branding
 - [ ] Design the UI/UX
 - [ ] Build the main dashboard
 - [ ] Implement the timetable
