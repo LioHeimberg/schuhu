@@ -1,114 +1,53 @@
 <?php
 
-class E2eSecurityTest {
-    private $baseUrl = 'http://localhost:8080';
-    
-    public function testSqlInjectionAttempt() {
-        $email = "test' OR '1'='1";
-        $password = "test' OR '1'='1";
-        
-        $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, $this->baseUrl . '/api/auth');
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode([
+declare(strict_types=1);
+
+class E2eSecurityTest extends ApiTestCase
+{
+    public function testSqlInjectionAttempt(): void
+    {
+        $response = $this->postAuth([
             'act' => 'login',
-            'email' => $email,
-            'password' => $password
-        ]));
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-        
-        $response = curl_exec($curl);
-        curl_close($curl);
-        
-        $result = json_decode($response, true);
-        
-        if ($result['success'] === true) {
-            throw new Exception('SQL injection should have been blocked');
-        }
+            'email' => "' OR '1'='1",
+            'password' => "' OR '1'='1"
+        ]);
+
+        $this->assertSame(401, $response['status']);
+        $this->assertFalse($response['body']['success']);
     }
-    
-    public function testXssAttempt() {
-        $email = '<script>alert("xss")</script>@example.com';
-        
-        $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, $this->baseUrl . '/api/auth');
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode([
+
+    public function testXssAttempt(): void
+    {
+        $response = $this->postAuth([
             'act' => 'sendCode',
             'codeType' => 'register',
-            'email' => $email
-        ]));
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-        
-        $response = curl_exec($curl);
-        curl_close($curl);
-        
-        $result = json_decode($response, true);
-        
-        if ($result['success'] === true) {
-            throw new Exception('XSS attempt should have been blocked');
-        }
+            'email' => '<script>alert("xss")</script>@example.com'
+        ]);
+
+        $this->assertSame(400, $response['status']);
+        $this->assertFalse($response['body']['success']);
     }
-    
-    public function testEmptyPassword() {
-        $email = 'test@example.com';
-        
-        $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, $this->baseUrl . '/api/auth');
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode([
+
+    public function testEmptyPassword(): void
+    {
+        $response = $this->postAuth([
             'act' => 'login',
-            'email' => $email,
+            'email' => $this->uniqueEmail(),
             'password' => ''
-        ]));
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-        
-        $response = curl_exec($curl);
-        curl_close($curl);
-        
-        $result = json_decode($response, true);
-        
-        if ($result['success'] === true) {
-            throw new Exception('Empty password should have been rejected');
-        }
+        ]);
+
+        $this->assertSame(401, $response['status']);
+        $this->assertFalse($response['body']['success']);
     }
-    
-    public function testMissingActParameter() {
-        $curl = curl_init();
-        curl_setopt($curl, CURLOPT_URL, $this->baseUrl . '/api/auth');
-        curl_setopt($curl, CURLOPT_POST, 1);
-        curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode([
-            'email' => 'test@example.com',
+
+    public function testMissingActParameter(): void
+    {
+        $response = $this->postAuth([
+            'email' => $this->uniqueEmail(),
             'password' => 'TestPassword123!'
-        ]));
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-        
-        $response = curl_exec($curl);
-        curl_close($curl);
-        
-        $result = json_decode($response, true);
-        
-        if ($result['success'] === true) {
-            throw new Exception('Missing act parameter should have been rejected');
-        }
-    }
-    
-    private function getPdo() {
-        $host = getenv('DB_HOST') ?: 'localhost';
-        $dbname = getenv('DB_NAME') ?: 'schuhuData';
-        $user = getenv('DB_USER') ?: 'dev';
-        $pass = getenv('DB_PASS') ?: 'dev#123';
-        
-        $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
-        $options = [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ];
-        
-        return new PDO($dsn, $user, $pass, $options);
+        ]);
+
+        $this->assertSame(400, $response['status']);
+        $this->assertFalse($response['body']['success']);
     }
 }
