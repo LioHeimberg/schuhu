@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+global $pdo;
+
 $host = getenv('DB_HOST') ?: 'db';
 $dbname = getenv('DB_NAME') ?: 'schuhuData';
 $user = getenv('DB_USER') ?: 'dev';

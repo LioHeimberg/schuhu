@@ -17,7 +17,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - SOON TO BE!</title>
-    <link rel="stylesheet" href="../assets/css/styles.7fc45183.css">
+    <link rel="stylesheet" href="../assets/css/styles.57d2baa9.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
@@ -128,6 +128,6 @@
             <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
-    <script type="module" src="../assets/js/main.8e83b5f7.js"></script>
+    <script type="module" src="../assets/js/main.b152daac.js"></script>
 </body>
 </html>
