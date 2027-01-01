@@ -128,6 +128,6 @@
             <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
-    <script type="module" src="../assets/js/main.c625a3e1.js"></script>
+    <script type="module" src="../assets/js/main.b91cd37d.js"></script>
 </body>
 </html>
