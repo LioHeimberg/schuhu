@@ -12,3 +12,7 @@ coverage/
 *.log
 *.tmp
 temp.txt
+
+/vendor/
+/.phpunit.cache/
+/build/
