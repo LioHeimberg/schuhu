@@ -63,6 +63,46 @@ services:
       MAILDEV_INCOMING_PASS: schuhu#123
     volumes:
       - /etc/timezone:/etc/timezone:ro
+  
+  test-db:
+    image: mariadb:11.4
+    profiles:
+      - test
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: schuhu_test
+      MARIADB_USER: dev
+      MARIADB_PASSWORD: 'dev#123'
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - ./initdb.d:/docker-entrypoint-initdb.d/:ro
+      - test_db_data:/var/lib/mysql:rw
+
+  test-apache:
+    image: webdevops/php-apache-dev:8.5-alpine
+    profiles:
+      - test
+    restart: unless-stopped
+    environment:
+      ENV: dev
+      APACHE_MODULES: rewrite headers
+      DB_HOST: test-db
+      DB_NAME: schuhu_test
+      DB_USER: dev
+      DB_PASS: 'dev#123'
+      SCHUHU_MAIL_DISABLED: 'true'
+    volumes:
+      - ./httpdocs:/app:ro
+    depends_on:
+      test-db:
+        condition: service_healthy
 
 volumes:
   db_data:
+  test_db_data:

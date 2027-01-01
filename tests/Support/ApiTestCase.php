@@ -17,7 +17,7 @@ abstract class ApiTestCase extends PHPUnit\Framework\TestCase
             throw new RuntimeException('Tests dürfen nur auf schuhu_test ausgeführt werden.');
         }
 
-        $host = getenv('DB_HOST') ?: '127.0.0.1';
+        $host = getenv('DB_HOST') ?: 'test-db';
         $user = getenv('DB_USER') ?: 'dev';
         $password = getenv('DB_PASS') ?: 'dev#123';
 
@@ -33,7 +33,7 @@ abstract class ApiTestCase extends PHPUnit\Framework\TestCase
         );
 
         $this->baseUrl = rtrim(
-            getenv('TEST_BASE_URL') ?: 'http://127.0.0.1:8080',
+            getenv('TEST_BASE_URL') ?: 'http://test-apache',
             '/'
         );
 
@@ -175,8 +175,6 @@ abstract class ApiTestCase extends PHPUnit\Framework\TestCase
             $handle,
             CURLINFO_HTTP_CODE
         );
-
-        curl_close($handle);
 
         if ($body === false) {
             throw new RuntimeException(

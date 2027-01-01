@@ -10,11 +10,11 @@ if ($databaseName !== 'schuhu_test') {
 
 $settings = [
     'ENV' => 'dev',
-    'DB_HOST' => getenv('DB_HOST') ?: '127.0.0.1',
+    'DB_HOST' => getenv('DB_HOST') ?: 'test-db',
     'DB_NAME' => $databaseName,
     'DB_USER' => getenv('DB_USER') ?: 'dev',
     'DB_PASS' => getenv('DB_PASS') ?: 'dev#123',
-    'TEST_BASE_URL' => getenv('TEST_BASE_URL') ?: 'http://127.0.0.1:8080',
+    'TEST_BASE_URL' => getenv('TEST_BASE_URL') ?: 'http://test-apache',
     'SCHUHU_MAIL_DISABLED' => 'true'
 ];
 
