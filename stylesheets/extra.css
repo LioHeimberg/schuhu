@@ -128,3 +128,10 @@
 .md-typeset hr {
     border-bottom-color: var(--schuhu-details);
 }
+
+.md-header__button.md-logo img, .md-header__button.md-logo svg {
+    display: block;
+    width: auto;
+    height: 3rem;
+    fill: currentcolor;
+}
