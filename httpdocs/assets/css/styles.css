@@ -372,7 +372,7 @@ a:active {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 10px;
 
   text-decoration: none;
   color: var(--secondary-color);
@@ -380,7 +380,8 @@ a:active {
 }
 
 .mobile-footer-nav .mobile-footer-icon {
-  font-size: 30px;
+  margin-top: 1rem;
+  width: 30px;
 }
 
 .mobile-footer-nav .mobile-footer-link.active {

@@ -95,22 +95,22 @@
     </nav>
     <nav class="mobile-footer-nav">
         <a href="/" class="mobile-footer-link active">
-            <span class="mobile-footer-icon">⌂</span>
+            <img src="assets/img/brandIcons/pencil-case.svg" class="mobile-footer-icon"/>
             <small>Home</small>
         </a>
 
         <a href="/karte" class="mobile-footer-link">
-            <span class="mobile-footer-icon">⌖</span>
+            <img src="assets/img/brandIcons/pen.svg" class="mobile-footer-icon"/>
             <small>Noten</small>
         </a>
 
         <a href="/highlights" class="mobile-footer-link">
-            <span class="mobile-footer-icon">♡</span>
+            <img src="assets/img/brandIcons/clock.svg" class="mobile-footer-icon"/>
             <small>Kalender</small>
         </a>
 
         <a href="/infos" class="mobile-footer-link">
-            <span class="mobile-footer-icon">☰</span>
+            <img src="assets/img/brandIcons/burger-menu.svg" class="mobile-footer-icon"/>
             <small>Profil</small>
         </a>
     </nav>
