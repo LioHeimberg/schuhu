@@ -2,54 +2,60 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../httpdocs/api/auth.php';
+require_once __DIR__ . '/../../httpdocs/api/auth.php';
 
-class AuthTest extends PHPUnit\Framework\TestCase {
-    private $pdo;
-    
-    protected function setUp(): void {
-        require_once __DIR__ . '/../httpdocs/config/database.dev.php';
-        $this->pdo = $pdo;
-        
-        $this->pdo->exec("DELETE FROM sessions WHERE user_id IN (SELECT id FROM users WHERE email LIKE '%test%')");
-        $this->pdo->exec("DELETE FROM 2facodes WHERE email LIKE '%test%'");
-        $this->pdo->exec("DELETE FROM users WHERE email LIKE '%test%'");
-        $this->pdo->exec("DELETE FROM rate_limits");
-    }
-    
-    public function testIsAuthenticatedReturnsFalseForNoSession() {
+class AuthTest extends ApiTestCase
+{
+    public function testIsAuthenticatedReturnsFalseWithoutSession(): void
+    {
         $_COOKIE = [];
-        $result = isAuthenticatet();
-        $this->assertFalse($result);
+
+        $this->assertFalse(isAuthenticatet());
     }
-    
-    public function testGetAuthenticatedSessionReturnsNullForNoCookie() {
+
+    public function testGetAuthenticatedSessionReturnsNullWithoutCookie(): void
+    {
         $_COOKIE = [];
-        $result = getAuthenticatedSession();
-        $this->assertNull($result);
+
+        $this->assertNull(getAuthenticatedSession());
     }
-    
-    public function testGetUserInfosReturnsNullForNoCookie() {
+
+    public function testGetUserInfosReturnsNullWithoutCookie(): void
+    {
         $_COOKIE = [];
-        $result = getUserInfos();
-        $this->assertNull($result);
+
+        $this->assertNull(getUserInfos());
     }
-    
-    public function testRequireAuthThrowsExceptionWhenNotAuthenticated() {
+
+    public function testRequireAuthThrowsWithoutAuthentication(): void
+    {
         $_COOKIE = [];
+
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Unauthorized');
+
         requireAuth();
     }
-    
-    public function testRequireRoleThrowsExceptionForWrongRole() {
-        $_COOKIE = [];
+
+    public function testRequireRoleRejectsWrongRole(): void
+    {
+        $userId = $this->createUser();
+        $_COOKIE[AUTH_COOKIE] = $this->createSession($userId);
+
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Forbidden');
+
         requireRole('admin');
     }
-    
-    public function testRequireRolesThrowsExceptionForUnauthorizedRole() {
-        $_COOKIE = [];
+
+    public function testRequireRolesRejectsUnauthorizedRole(): void
+    {
+        $userId = $this->createUser();
+        $_COOKIE[AUTH_COOKIE] = $this->createSession($userId);
+
         $this->expectException(Exception::class);
+        $this->expectExceptionMessage('Forbidden');
+
         requireRoles(['admin', 'moderator']);
     }
 }
