@@ -1,5 +1,29 @@
 <?php
 
+function schuhuSendMail(
+    string $email,
+    string $subject,
+    string $body,
+    string $headers
+): bool {
+    $transport = $GLOBALS['SCHUHU_MAIL_TRANSPORT'] ?? null;
+
+    if (is_callable($transport)) {
+        return (bool) $transport(
+            $email,
+            $subject,
+            $body,
+            $headers
+        );
+    }
+
+    if (getenv('SCHUHU_MAIL_DISABLED') === 'true') {
+        return true;
+    }
+
+    return mail($email, $subject, $body, $headers);
+}
+
 function mailVerifyCode (int $code, string $email) {
     $subject = "SCHUHU - Verifizierungscode";
     $htmlBody = "<!DOCTYPE html>
@@ -197,7 +221,7 @@ function mailVerifyCode (int $code, string $email) {
     $body .= $htmlBody . "\r\n";
     $body .= "--$boundary--";
 
-    mail($email, $subject, $body, $headers);
+    return schuhuSendMail($email, $subject, $body, $headers);
 }
 
 function mailResetPasswordCode (int $code, string $email) {
@@ -397,5 +421,5 @@ function mailResetPasswordCode (int $code, string $email) {
     $body .= $htmlBody . "\r\n";
     $body .= "--$boundary--";
 
-    mail($email, $subject, $body, $headers);
+    return schuhuSendMail($email, $subject, $body, $headers);
 }
