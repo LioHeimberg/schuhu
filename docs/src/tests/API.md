@@ -157,3 +157,83 @@ All authenticated endpoints use the `schuhu-token` cookie.
 - Secure: Yes (HTTPS only in production)
 - HttpOnly: Yes
 - SameSite: Lax
+
+---
+
+## Rate Limiting
+
+### Login Endpoint
+| Key Type | Limit | Window |
+|----------|-------|--------|
+| Email | 10 attempts | 15 minutes |
+| IP Address | 30 attempts | 15 minutes |
+
+### Password Reset - Send Code
+| Key Type | Limit | Window |
+|----------|-------|--------|
+| Email | 3 emails | 15 minutes |
+| IP Address | 10 IPs | 15 minutes |
+
+### Password Reset - Verify Code
+| Key Type | Limit | Window |
+|----------|-------|--------|
+| Email | 5 attempts | 10 minutes |
+| IP Address | 20 IPs | 10 minutes |
+
+---
+
+## Security Features
+
+### SQL Injection Prevention
+- All database queries use prepared statements
+- Input validation rejects special characters
+- Parameterized queries prevent injection
+
+### XSS Prevention
+- Email input is validated and sanitized
+- HTML tags in email fields are rejected
+- Output encoding on all responses
+
+### Password Security
+- Hashing: Argon2id algorithm
+- No plaintext passwords in database
+- Passwords never logged or exposed in responses
+
+---
+
+## Error Response Format
+
+All errors follow this format:
+
+```json
+{
+  "success": false,
+  "message": "Description of the error"
+}
+```
+
+### Common Error Messages
+
+| Status | Message | Cause |
+|--------|---------|-------|
+| 400 | "Missing email" | Email parameter omitted |
+| 400 | "Missing password" | Password parameter omitted |
+| 400 | "Unknown action" | Invalid `act` value |
+| 401 | "Invalid credentials" | Wrong email/password |
+| 401 | "Falscher Code" | Wrong verification code |
+| 401 | "Abgelaufener Code" | Expired verification code |
+| 401 | "Email already registered" | Duplicate registration attempt |
+| 429 | "Rate limit exceeded" | Too many requests |
+
+---
+
+## Test Coverage
+
+All API endpoints are tested with:
+
+- Unit tests for individual functions
+- Integration tests for complete flows
+- E2E tests for HTTP API behavior
+- Security tests for vulnerability prevention
+
+See `RUNNING.md` for test execution instructions.
