@@ -1,0 +1,579 @@
+name: SCHUHU CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: schuhu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  tests:
+    name: PHP Tests
+    runs-on: ubuntu-latest
+
+    env:
+      ENV: dev
+      DB_HOST: 127.0.0.1
+      DB_NAME: schuhu_test
+      DB_USER: dev
+      DB_PASS: 'dev#123'
+      TEST_BASE_URL: http://127.0.0.1:8080
+      SCHUHU_MAIL_DISABLED: 'true'
+
+    services:
+      mariadb:
+        image: mariadb:11.4
+
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: schuhu_test
+          MARIADB_USER: dev
+          MARIADB_PASSWORD: 'dev#123'
+
+        ports:
+          - 3306:3306
+
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: curl, dom, mbstring, pdo_mysql, xml, xmlwriter
+          coverage: none
+
+      - name: Install Composer Dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Initialize Test Database
+        run: |
+          mysql --protocol=TCP \
+            --host="$DB_HOST" \
+            --user="$DB_USER" \
+            --password="$DB_PASS" \
+            "$DB_NAME" < initdb.d/01-schema.sql
+
+      - name: PHP Syntax Check
+        run: |
+          find httpdocs tests -type f -name '*.php' -print0 |
+            xargs -0 -n1 php -l
+
+      - name: Start API Server
+        run: |
+          php -S 127.0.0.1:8080 \
+            -t httpdocs \
+            tests/router.php \
+            > "$RUNNER_TEMP/php-server.log" 2>&1 &
+
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/404.html >/dev/null; then
+              exit 0
+            fi
+
+            sleep 1
+          done
+
+          cat "$RUNNER_TEMP/php-server.log"
+          exit 1
+
+      - name: Run PHPUnit
+        run: |
+          mkdir -p build
+          vendor/bin/phpunit \
+            --configuration phpunit.xml \
+            --log-junit build/phpunit.xml
+
+      - name: Upload PHPUnit Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-results
+          path: build/phpunit.xml
+          if-no-files-found: ignore
+
+  documentation:
+    name: Build Documentation
+    needs: tests
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout Tested Commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install MkDocs
+        working-directory: docs
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Documentation
+        working-directory: docs
+        run: mkdocs build --clean --config-file mkdocs.yml
+
+      - name: Verify Documentation
+        run: test -s docs/generated/index.html
+
+      - name: Checkout Docs Branch
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+        uses: actions/checkout@v4
+        with:
+          ref: docs
+          path: docs_branch
+          fetch-depth: 0
+
+      - name: Publish Documentation
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+        run: |
+          rsync -a --delete --exclude='.git/' docs/generated/ docs_branch/
+
+          git -C docs_branch config user.name "github-actions[bot]"
+          git -C docs_branch config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git -C docs_branch add -A
+
+          if ! git -C docs_branch diff --cached --quiet; then
+            git -C docs_branch commit -m "Update documentation"
+            git -C docs_branch push origin HEAD:refs/heads/docs
+          fi
+
+  deploy:
+    name: Prepare Deployment
+    needs:
+      - tests
+      - documentation
+
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    outputs:
+      deploy_sha: ${{ steps.publish.outputs.sha }}
+      is_release: ${{ steps.release_info.outputs.is_release }}
+      version: ${{ steps.release_info.outputs.version }}
+      safe_version: ${{ steps.release_info.outputs.safe_version }}
+      should_release: ${{ steps.release_info.outputs.should_release }}
+
+    steps:
+
+      - name: Checkout Tested Commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Read Release Metadata
+        id: release_info
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+
+          const file = 'httpdocs/assets/js/config.js';
+          const content = fs.readFileSync(file, 'utf8');
+
+          const versionMatch = content.match(
+            /BUILD_VERSION\s*=\s*['"]([^'"]+)['"]/
+          );
+
+          const version = versionMatch ? versionMatch[1].trim() : '';
+
+          const isRelease = /IS_BUILD_RELEASE\s*=\s*(true|!0)\b/.test(content);
+
+          const safeVersion = version.replace(/\s+/g, '');
+
+          if (isRelease && !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(safeVersion)) {
+            throw new Error('Invalid release version.');
+          }
+
+          let existingTag = '';
+
+          if (isRelease && safeVersion) {
+            existingTag = execFileSync(
+              'git',
+              ['ls-remote', '--tags', 'origin', `refs/tags/v${safeVersion}`],
+              { encoding: 'utf8' }
+            ).trim();
+          }
+
+          const shouldRelease = isRelease && version !== '' && existingTag === '';
+
+          const outputs = [
+            `is_release=${isRelease}`,
+            `version=${version}`,
+            `safe_version=${safeVersion}`,
+            `should_release=${shouldRelease}`
+          ];
+
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            outputs.join('\n') + '\n'
+          );
+          NODE
+
+      - name: Checkout Docs Branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs
+          path: docs_branch
+          fetch-depth: 0
+
+      - name: Assemble Deployment
+        run: |
+          mkdir -p "$RUNNER_TEMP/deploy-root/docs"
+
+          rsync -a --delete --exclude='.git/' \
+            httpdocs/ "$RUNNER_TEMP/deploy-root/"
+
+          rsync -a --delete --exclude='.git/' \
+            docs_branch/ "$RUNNER_TEMP/deploy-root/docs/"
+
+          if git ls-remote --exit-code --heads origin deploy >/dev/null 2>&1; then
+            git fetch origin deploy
+            git checkout -B deploy origin/deploy
+          else
+            git checkout --orphan deploy
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' \
+            -exec rm -rf {} +
+
+          rsync -a --delete "$RUNNER_TEMP/deploy-root/" ./
+
+      - name: Cache Busting
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+          import hashlib
+          import re
+
+          root = Path('.')
+          replacements = {}
+
+          for path in sorted(root.rglob('*')):
+              if not path.is_file() or '.git' in path.parts:
+                  continue
+
+              if path.suffix.lower() not in {'.css', '.js'}:
+                  continue
+
+              if re.search(r'\.[0-9a-f]{8}(?:\.|$)', path.stem, re.I):
+                  continue
+
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+              target = path.with_name(f'{path.stem}.{digest}{path.suffix}')
+
+              path.rename(target)
+              replacements.setdefault(path.name, target.name)
+
+          for path in root.rglob('*'):
+              if not path.is_file() or '.git' in path.parts:
+                  continue
+
+              if path.suffix.lower() not in {'.html', '.php', '.js', '.css'}:
+                  continue
+
+              try:
+                  content = path.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+
+              for old_name, new_name in replacements.items():
+                  pattern = re.compile(
+                      r'(?<![A-Za-z0-9_.-])' +
+                      re.escape(old_name) +
+                      r'(?![A-Za-z0-9_.-])'
+                  )
+
+                  content = pattern.sub(new_name, content)
+
+              path.write_text(content, encoding='utf-8')
+          PY
+
+      - name: Publish Deploy Branch
+        id: publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy $GITHUB_SHA"
+            git push origin HEAD:refs/heads/deploy
+          fi
+
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Create Release
+    needs: deploy
+
+    if: needs.deploy.outputs.should_release == 'true'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout Deploy Commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.deploy.outputs.deploy_sha }}
+          path: deploy_branch
+          fetch-depth: 0
+
+      - name: Checkout Main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: main_repo
+          fetch-depth: 0
+
+      - name: Create Deployment Archive
+        env:
+          DEPLOY_SHA: ${{ needs.deploy.outputs.deploy_sha }}
+          SAFE_VERSION: ${{ needs.deploy.outputs.safe_version }}
+        run: |
+          git -C deploy_branch archive \
+            --format=zip \
+            --output="$GITHUB_WORKSPACE/deploy-${SAFE_VERSION}.zip" \
+            "$DEPLOY_SHA"
+
+      - name: Build Changelog
+        id: changelog
+        working-directory: main_repo
+        env:
+          VERSION: ${{ needs.deploy.outputs.version }}
+          SAFE_VERSION: ${{ needs.deploy.outputs.safe_version }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          RELEASE_DATE=$(date -u +"%d %B %Y")
+          COPYRIGHT_YEAR=$(date -u +"%Y")
+
+          LAST_TAG=$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)
+
+          if [ -z "$LAST_TAG" ]; then
+            if git rev-parse --verify HEAD~15 >/dev/null 2>&1; then
+              RANGE="HEAD~15..HEAD"
+            else
+              RANGE="HEAD"
+            fi
+
+            COMPARE_TEXT="Initial Release"
+          else
+            RANGE="${LAST_TAG}..HEAD"
+            COMPARE_TEXT="${LAST_TAG}...v${SAFE_VERSION}"
+          fi
+
+          FEATURES=""
+          IMPROVEMENTS=""
+          FIXES=""
+          PERFORMANCE=""
+          DOCUMENTATION=""
+          MAINTENANCE=""
+          OTHER=""
+
+          while IFS=$'\t' read -r SUBJECT HASH; do
+            [ -z "$SUBJECT" ] && continue
+
+            case "$SUBJECT" in
+              feat:*|feat\(*\):*)
+                CATEGORY="FEATURES"
+                SUBJECT=$(echo "$SUBJECT" | sed -E 's/^feat(\([^)]*\))?:[[:space:]]*//')
+                ;;
+              fix:*|fix\(*\):*)
+                CATEGORY="FIXES"
+                SUBJECT=$(echo "$SUBJECT" | sed -E 's/^fix(\([^)]*\))?:[[:space:]]*//')
+                ;;
+              perf:*|perf\(*\):*)
+                CATEGORY="PERFORMANCE"
+                SUBJECT=$(echo "$SUBJECT" | sed -E 's/^perf(\([^)]*\))?:[[:space:]]*//')
+                ;;
+              refactor:*|refactor\(*\):*)
+                CATEGORY="IMPROVEMENTS"
+                SUBJECT=$(echo "$SUBJECT" | sed -E 's/^refactor(\([^)]*\))?:[[:space:]]*//')
+                ;;
+              docs:*|docs\(*\):*)
+                CATEGORY="DOCUMENTATION"
+                SUBJECT=$(echo "$SUBJECT" | sed -E 's/^docs(\([^)]*\))?:[[:space:]]*//')
+                ;;
+              chore:*|chore\(*\):*|build:*|build\(*\):*|ci:*|ci\(*\):*)
+                CATEGORY="MAINTENANCE"
+                SUBJECT=$(echo "$SUBJECT" | sed -E 's/^(chore|build|ci)(\([^)]*\))?:[[:space:]]*//')
+                ;;
+              *)
+                CATEGORY="OTHER"
+                ;;
+            esac
+
+            AUTHOR=$(curl -fsS \
+              -H "Authorization: Bearer $GITHUB_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/commits/${HASH}" \
+              | jq -r '.author.login // empty' || true)
+
+            if [ -z "$AUTHOR" ]; then
+              AUTHOR=$(git log -1 --format="%an" "$HASH" | sed 's/ /-/g')
+            fi
+
+            ENTRY="- ${SUBJECT} (by @${AUTHOR} in [${HASH}](https://github.com/${GITHUB_REPOSITORY}/commit/${HASH}))"
+
+            case "$CATEGORY" in
+              FEATURES) FEATURES+="${ENTRY}"$'\n' ;;
+              IMPROVEMENTS) IMPROVEMENTS+="${ENTRY}"$'\n' ;;
+              FIXES) FIXES+="${ENTRY}"$'\n' ;;
+              PERFORMANCE) PERFORMANCE+="${ENTRY}"$'\n' ;;
+              DOCUMENTATION) DOCUMENTATION+="${ENTRY}"$'\n' ;;
+              MAINTENANCE) MAINTENANCE+="${ENTRY}"$'\n' ;;
+              OTHER) OTHER+="${ENTRY}"$'\n' ;;
+            esac
+
+          done < <(git log "$RANGE" --pretty=format:"%s%x09%h")
+
+          {
+            echo "## What's Changed"
+            echo
+            echo "**Release Date:** ${RELEASE_DATE}"
+            echo
+
+            if [ -n "$FEATURES" ]; then
+              echo "### New Features"
+              printf '%s' "$FEATURES"
+              echo
+            fi
+
+            if [ -n "$IMPROVEMENTS" ]; then
+              echo "### Improvements"
+              printf '%s' "$IMPROVEMENTS"
+              echo
+            fi
+
+            if [ -n "$PERFORMANCE" ]; then
+              echo "### Performance"
+              printf '%s' "$PERFORMANCE"
+              echo
+            fi
+
+            if [ -n "$FIXES" ]; then
+              echo "### Bug Fixes"
+              printf '%s' "$FIXES"
+              echo
+            fi
+
+            if [ -n "$DOCUMENTATION" ]; then
+              echo "### Documentation"
+              printf '%s' "$DOCUMENTATION"
+              echo
+            fi
+
+            if [ -n "$MAINTENANCE" ]; then
+              echo "### Maintenance"
+              printf '%s' "$MAINTENANCE"
+              echo
+            fi
+
+            if [ -n "$OTHER" ]; then
+              echo "### Other Changes"
+              printf '%s' "$OTHER"
+              echo
+            fi
+
+            if [ -z "$FEATURES$IMPROVEMENTS$PERFORMANCE$FIXES$DOCUMENTATION$MAINTENANCE$OTHER" ]; then
+              echo "No new changes in this release."
+              echo
+            fi
+
+            echo "---"
+            echo
+
+            if [ -n "$LAST_TAG" ]; then
+              COMPARE_URL="https://github.com/${GITHUB_REPOSITORY}/compare/${LAST_TAG}...v${SAFE_VERSION}"
+              echo "**Full Changelog:** [${COMPARE_TEXT}](${COMPARE_URL})"
+            else
+              echo "**Full Changelog:** Initial Release"
+            fi
+
+            echo
+            echo "---"
+            echo
+            echo '<div align="center">'
+            echo
+            echo '### SCHUHU'
+            echo
+            echo '*Your school day. A little easier.*'
+            echo
+            echo 'Made with ❤️ for the students of OS Wünnewil.'
+            echo
+            echo "© ${COPYRIGHT_YEAR} SCHUHU · IVE Project"
+            echo
+            echo '</div>'
+
+          } > changelog.md
+
+          SOURCE_SHA=$(git rev-parse HEAD)
+
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "notes<<CHANGELOG_EOF"
+            cat changelog.md
+            echo "CHANGELOG_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: v${{ needs.deploy.outputs.safe_version }}
+          name: SCHUHU - Version ${{ needs.deploy.outputs.version }}
+          target_commitish: ${{ steps.changelog.outputs.source_sha }}
+          body: |
+            ${{ steps.changelog.outputs.notes }}
+
+            ## Download
+
+            The complete SCHUHU release is available as a ZIP archive below.
+          files: deploy-${{ needs.deploy.outputs.safe_version }}.zip
+          make_latest: true
+          fail_on_unmatched_files: true
