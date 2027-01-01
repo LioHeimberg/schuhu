@@ -1,2 +1,14 @@
 .DS_Store
 /docs/generated/
+
+.env
+.env.*
+!.env.example
+
+vendor/
+node_modules/
+.phpunit.cache/
+coverage/
+*.log
+*.tmp
+temp.txt

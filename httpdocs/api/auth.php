@@ -312,6 +312,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $email = trim($input['email']);
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                authResponse(400, [
+                    'success' => false,
+                    'message' => 'Invalid email address'
+                ]);
+            }
             $codeType = trim($input['codeType']);
 
             if ($codeType !== 'register' && $codeType !== 'resetPassword') {
