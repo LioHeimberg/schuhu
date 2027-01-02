@@ -16,8 +16,8 @@
     content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>SCHUHU - SOON TO BE!</title>
-    <link rel="stylesheet" href="../assets/css/styles.57d2baa9.css">
+    <title>SCHUHU - Home</title>
+    <link rel="stylesheet" href="../assets/css/styles.bda65c3d.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
@@ -30,13 +30,13 @@
     <link rel="manifest" href="..//assets/favicon/site.webmanifest" />
 
     <!-- HTML Tags -->
-    <meta name="description" content="SCHUHU - SOON TO BE">
+    <meta name="description" content="SCHUHU - Home">
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:url" content="https://schuhu.liolp.ch">
     <meta property="og:type" content="website">
     <meta property="og:title" content="SCHUHU">
-    <meta property="og:description" content="SCHUHU - SOON TO BE">
+    <meta property="og:description" content="SCHUHU - Home">
     <meta property="og:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png"><!-- Load error, please check URL -->
 
     <!-- Twitter Meta Tags -->
@@ -44,7 +44,7 @@
     <meta property="twitter:domain" content="schuhu.liolp.ch">
     <meta property="twitter:url" content="https://schuhu.liolp.ch">
     <meta name="twitter:title" content="SCHUHU">
-    <meta name="twitter:description" content="SCHUHU - SOON TO BE">
+    <meta name="twitter:description" content="SCHUHU - Home">
     <meta name="twitter:image" content="https://schuhu.liolp.ch/assets/img/branding/openGraph.png">
 </head>
 <body>
@@ -93,29 +93,39 @@
             </li>
         </ul>
     </nav>
-    <nav class="mobile-footer-nav">
-        <a href="/" class="mobile-footer-link active">
-            <span class="mobile-footer-icon">⌂</span>
+    <nav class="mobile-footer-nav" role="navigation" aria-label="Mobile Navigation">
+        <a href="/" class="mobile-footer-link active" aria-current="page">
             <small>Home</small>
         </a>
 
-        <a href="/karte" class="mobile-footer-link">
-            <span class="mobile-footer-icon">⌖</span>
+        <a href="/grades" class="mobile-footer-link">
             <small>Noten</small>
         </a>
 
-        <a href="/highlights" class="mobile-footer-link">
-            <span class="mobile-footer-icon">♡</span>
+        <a href="/calendar" class="mobile-footer-link">
             <small>Kalender</small>
         </a>
 
-        <a href="/infos" class="mobile-footer-link">
-            <span class="mobile-footer-icon">☰</span>
+        <a href="/profile" class="mobile-footer-link">
             <small>Profil</small>
         </a>
     </nav>
+    <nav class="mobile-header">
+        <div class="mobile-header-button">
+            <button class="header-share-button" aria-label="Share page">
+                <span></span>
+            </button>
+        </div>
+        <a href="/" class="mobile-header-logo">
+            <img src="../assets/img/branding/schuhu_text.svg" alt="Schuhu Logo" width="230"/>
+        </a>
+        <div class="mobile-header-button">
+            <a href="/settings" class="header-settings-button" aria-label="Open settings">
+                <span></span>
+            </a>
+        </div>
+    </nav>
     <div class="container">
-        <img src="../assets/img/branding/schuhu_text.svg" width="250"/>
         <h2>In Arbeit</h2>
         <h3>Hallo <strong id="userFirstName"></strong>!</h3>
         <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="btn-secondary">
@@ -128,6 +138,6 @@
             <p>© <span id="copyright"><script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script></span> SCHUHU. Alle Rechte vorbehalten.</p>
         <p id="version-tag" style="font-size: 16px; color: var(--text-muted); margin-top: 4px; opacity: 0.85;">Version ?.?.?</p></footer>
     </div>
-    <script type="module" src="../assets/js/main.b152daac.js"></script>
+    <script type="module" src="../assets/js/main.c5a69c2e.js"></script>
 </body>
 </html>

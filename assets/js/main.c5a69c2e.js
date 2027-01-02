@@ -1,5 +1,5 @@
-import { BUILD_VERSION } from './config.761b01f4.js';
-import { API_BASE_URL } from './config.761b01f4.js';
+import { BUILD_VERSION } from './config.af081c04.js';
+import { API_BASE_URL } from './config.af081c04.js';
 import { toast } from './toasts.0c133140.js';
 
 const versionTags = document.querySelectorAll('[id="version-tag"]');
@@ -145,4 +145,27 @@ document.querySelectorAll(".mobile-footer-link").forEach(item => {
 
     this.classList.add("active");
   });
+});
+
+const isShareSupported = !!navigator.share;
+
+document.querySelector('.header-share-button').addEventListener('click', async () => {
+if (isShareSupported) {
+    try {
+    await navigator.share({
+        title: document.title,
+        text: 'Schau dir diese Seite an!',
+        url: window.location.href
+    });
+    } catch (err) {
+    console.warn('Sharing failed', err);
+    }
+} else {
+    try {
+    await navigator.clipboard.writeText(window.location.href);
+    alert('Link in die Zwischenablage kopiert!');
+    } catch (err) {
+    alert('Share nicht unterstützt und Clipboard nicht verfügbar.');
+    }
+}
 });
