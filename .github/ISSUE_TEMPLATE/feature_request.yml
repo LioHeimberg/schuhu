@@ -1,0 +1,129 @@
+name: "Feature Request"
+description: "Have an idea that could make school life easier?"
+title: "[FEATURE] "
+labels:
+  - enhancement
+  - needs-triage
+assignees:
+  - LioHeimberg
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <div align="center">
+
+        ## A new idea for SCHUHU!
+
+        Every great feature starts with an idea.
+
+        Tell us what would make your school day easier!
+
+        </div>
+
+        ---
+
+        Please describe your idea in as much detail as possible.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What problem should this feature solve?"
+      description: Explain what currently makes your school life harder.
+      placeholder: |
+        I often forget upcoming homework deadlines
+        because I don't have a central overview.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Describe your idea"
+      description: How should the feature work?
+      placeholder: |
+        I would love to have a dashboard widget
+        showing all upcoming homework deadlines.
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefit
+    attributes:
+      label: "How would this help students?"
+      description: Explain why this feature would be useful.
+      placeholder: |
+        Students could see their upcoming tasks
+        immediately after opening SCHUHU.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Which area does this feature belong to?"
+      options:
+        - Dashboard
+        - Timetable
+        - Homework
+        - Exams
+        - Learning
+        - Notes
+        - Notifications
+        - Organization
+        - Accessibility
+        - Other / New area
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "How important would this feature be to you?"
+      options:
+        - "🔥 Very important – I would use this regularly"
+        - "⭐ Useful – Would improve my experience"
+        - "💡 Nice to have – An interesting addition"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Possible alternatives"
+      description: Have you tried another way to solve this problem?
+      placeholder: "Currently, I use..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional ideas, sketches or references"
+      description: Feel free to attach drawings or screenshots.
+      placeholder: "Drag and drop images here..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Final check"
+      options:
+        - label: "I checked that this feature hasn't already been suggested."
+          required: true
+        - label: "I have not included sensitive student information."
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        <div align="center">
+
+        **Your ideas shape SCHUHU! 🦉**
+
+        *Your school day. A little easier.*
+
+        </div>
