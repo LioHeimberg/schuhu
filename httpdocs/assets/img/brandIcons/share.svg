@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="33.194" height="33.194" viewBox="0 0 33.194 33.194">
+  <title>share.svg</title>
+  <g id="Grafik">
+    <polyline class="cls-1" points="10.407,12.382 6.077,12.382 6.077,31.292 27.117,31.292 27.117,12.382 22.787,12.382" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline class="cls-1" points="11.727,6.812 16.567,1.902 21.477,6.812" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line class="cls-1" x1="16.557" y1="21.842" x2="16.557" y2="1.902" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
