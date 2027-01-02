@@ -17,7 +17,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>SCHUHU - Home</title>
-    <link rel="stylesheet" href="../assets/css/styles.bda65c3d.css">
+    <link rel="stylesheet" href="../assets/css/styles.f626a325.css">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="theme-color" content="#ffffff">
 
