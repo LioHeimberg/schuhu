@@ -1,0 +1,122 @@
+name: "UI / UX Improvement"
+description: "Help us make SCHUHU look and feel better!"
+title: "[UI/UX] "
+labels:
+  - design
+  - enhancement
+  - needs-triage
+assignees:
+  - LioHeimberg
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <div align="center">
+
+        ## Let's make SCHUHU beautiful!
+
+        A good interface makes everyday school life easier.
+
+        Tell us what could look, feel or work better!
+
+        </div>
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: "What kind of improvement is this?"
+      options:
+        - Visual design / Styling
+        - Layout / Spacing
+        - Navigation / Usability
+        - Mobile / Responsive design
+        - Accessibility
+        - Animations / Interactions
+        - Typography / Colors
+        - Dark mode
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Which part of SCHUHU is affected?"
+      options:
+        - Dashboard
+        - Timetable
+        - Homework
+        - Exams
+        - Learning
+        - Notes
+        - Navigation
+        - Login / Authentication
+        - General / Multiple areas
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: "What's the current situation?"
+      description: Describe what currently feels wrong or could be improved.
+      placeholder: |
+        The dashboard feels a little crowded
+        and important information is difficult to find.
+    validations:
+      required: true
+
+  - type: textarea
+    id: improvement
+    attributes:
+      label: "What would you change?"
+      description: Describe your proposed improvement.
+      placeholder: |
+        I would separate the dashboard into smaller cards
+        and give important information more visual priority.
+    validations:
+      required: true
+
+  - type: textarea
+    id: visual_reference
+    attributes:
+      label: "Visual references"
+      description: Upload screenshots, sketches or inspiration.
+      placeholder: "Drag and drop images here..."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: devices
+    attributes:
+      label: "Where should this improvement apply?"
+      multiple: true
+      options:
+        - Desktop
+        - Tablet
+        - Mobile
+        - All devices
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Final check"
+      options:
+        - label: "I checked that this suggestion hasn't already been submitted."
+          required: true
+        - label: "I have not included sensitive student information."
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        <div align="center">
+
+        *Your school day. A little easier.*
+
+        </div>
