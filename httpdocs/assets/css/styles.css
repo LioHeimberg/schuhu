@@ -16,6 +16,7 @@
     --accent-color: #DAA533;
     --details-color: #77675A;
     --areas-color: #E5DFD1;
+    --box-shadow-color: rgba(0, 0, 0, 0.15);
 }
 
 html[data-theme="dark"],
@@ -26,6 +27,7 @@ html[data-theme="dark"],
     --accent-color: #DAA533;
     --details-color: #8A8A7D;
     --areas-color: #1E1E1E;
+    --box-shadow-color: rgba(255, 255, 255, 0.096);
 }
 
 :root[data-theme="winter"] {
@@ -249,7 +251,7 @@ a:active {
   padding: 0 16px;
   background: var(--areas-color);
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 12px var(--box-shadow-color);
   margin: 2rem 2rem;
   transition: all 0.3s ease;
 }
@@ -260,7 +262,7 @@ a:active {
     background: var(--areas-color);
     padding: 4px 8px;
     border-radius: 6px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    box-shadow: 0 1px 4px var(--box-shadow-color);
 }
 
 .gen-logo {
@@ -360,7 +362,7 @@ a:active {
   align-items: center;
 
   background: var(--areas-color);
-  box-shadow: 0 -2px 10px #00000010;
+  box-shadow: 0 -2px 5px var(--box-shadow-color);
 
   padding: 10px 0;
   padding-bottom: calc(10px + env(safe-area-inset-bottom));
@@ -435,7 +437,7 @@ a:active {
   background: var(--areas-color);
   padding: 4px 8px;
   border-radius: 0px 0px 16px 16px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  box-shadow: 0 1px 4px var(--box-shadow-color);
 }
 
 
@@ -451,7 +453,7 @@ a:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px var(--box-shadow-color);
   transition: opacity 0.1s ease;
   text-decoration: none;
 }
