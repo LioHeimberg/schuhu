@@ -1,0 +1,18 @@
+blank_issues_enabled: true
+
+contact_links:
+  - name: "SCHUHU – Official Website"
+    url: https://schuhu.liolp.ch
+    about: "Visit SCHUHU and discover the project."
+
+  - name: "Documentation & Contributing"
+    url: https://github.com/LioHeimberg/schuhu/blob/main/CONTRIBUTING.md
+    about: "Learn how to contribute to SCHUHU."
+
+  - name: "Security Vulnerability"
+    url: https://github.com/LioHeimberg/schuhu/security/advisories/new
+    about: "Report security vulnerabilities privately. Please do not create public issues for security problems."
+
+  - name: "Code of Conduct"
+    url: https://github.com/LioHeimberg/schuhu/blob/main/CODE_OF_CONDUCT.md
+    about: "Read our community guidelines before contributing."
