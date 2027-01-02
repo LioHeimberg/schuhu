@@ -1,0 +1,92 @@
+name: "General Feedback"
+description: "Share your thoughts, experiences or suggestions about SCHUHU."
+title: "[FEEDBACK] "
+labels:
+  - feedback
+  - needs-triage
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <div align="center">
+
+        ## We'd love to hear from you!
+
+        SCHUHU is built to make school life easier.
+
+        Your feedback helps us understand what works,
+        what doesn't and what we should improve.
+
+        </div>
+
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: "What would you like to share?"
+      options:
+        - General experience
+        - Something I really like
+        - Something that could be better
+        - Usability feedback
+        - Performance feedback
+        - Accessibility feedback
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "Your feedback"
+      description: Tell us what's on your mind.
+      placeholder: |
+        I really like the idea of having everything
+        related to school in one place.
+
+        One thing that could be improved is...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: experience
+    attributes:
+      label: "How would you rate your overall experience?"
+      options:
+        - "😍 Excellent"
+        - "😊 Good"
+        - "😐 Okay"
+        - "😕 Could be better"
+        - "😞 Poor"
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Anything else?"
+      description: Additional thoughts, suggestions or ideas.
+      placeholder: "Anything else you'd like us to know..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Privacy"
+      options:
+        - label: "I have not included passwords, personal information or sensitive student data."
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        <div align="center">
+
+        **Every thought counts. Thank you! 🦉**
+
+        *Your school day. A little easier.*
+
+        </div>
