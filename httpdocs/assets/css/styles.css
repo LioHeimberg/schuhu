@@ -380,12 +380,44 @@ a:active {
 }
 
 .mobile-footer-nav .mobile-footer-icon {
-  margin-top: 1rem;
-  width: 30px;
+  display: none;
 }
 
-.mobile-footer-nav .mobile-footer-link.active {
+.mobile-footer-link.active {
   color: var(--accent-color);
+}
+
+.mobile-footer-link.active::before {
+  background-color: var(--accent-color);
+}
+
+.mobile-footer-link::before {
+  content: '';
+  display: block;
+  width: 30px; height: 30px;
+  background-color: var(--secondary-color);
+  mask-size: contain; mask-repeat: no-repeat; mask-position: center;
+  -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center;
+}
+
+.mobile-footer-link[href*="/"]::before {
+  mask-image: url('../img/brandIcons/pencil-case.svg');
+  -webkit-mask-image: url('../img/brandIcons/pencil-case.svg');
+}
+
+.mobile-footer-link[href*="/grades"]::before {
+  mask-image: url('../img/brandIcons/pen.svg');
+  -webkit-mask-image: url('../img/brandIcons/pen.svg');
+}
+
+.mobile-footer-link[href*="/calendar"]::before {
+  mask-image: url('../img/brandIcons/clock.svg');
+  -webkit-mask-image: url('../img/brandIcons/clock.svg');
+}
+
+.mobile-footer-link[href*="/profile"]::before {
+  mask-image: url('../img/brandIcons/burger-menu.svg');
+  -webkit-mask-image: url('../img/brandIcons/burger-menu.svg');
 }
 
 @media (max-width: 770px) {

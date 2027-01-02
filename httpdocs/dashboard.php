@@ -99,17 +99,17 @@
             <small>Home</small>
         </a>
 
-        <a href="/karte" class="mobile-footer-link">
+        <a href="/grades" class="mobile-footer-link">
             <img src="assets/img/brandIcons/pen.svg" class="mobile-footer-icon"/>
             <small>Noten</small>
         </a>
 
-        <a href="/highlights" class="mobile-footer-link">
+        <a href="/calendar" class="mobile-footer-link">
             <img src="assets/img/brandIcons/clock.svg" class="mobile-footer-icon"/>
             <small>Kalender</small>
         </a>
 
-        <a href="/infos" class="mobile-footer-link">
+        <a href="/profile" class="mobile-footer-link">
             <img src="assets/img/brandIcons/burger-menu.svg" class="mobile-footer-icon"/>
             <small>Profil</small>
         </a>
