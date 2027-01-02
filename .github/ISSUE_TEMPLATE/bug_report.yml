@@ -1,0 +1,140 @@
+name: "Bug Report"
+description: "Found something that doesn't work? Help us make SCHUHU better!"
+title: "[BUG] "
+labels:
+  - bug
+  - needs-triage
+assignees:
+  - LioHeimberg
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <div align="center">
+
+        ## SCHUHU noticed something!
+
+        Thank you for helping us improve SCHUHU!
+
+        Your report helps us make the school day
+        a little easier for everyone.
+
+        </div>
+
+        ---
+
+        **Before submitting:** Please check whether this bug has already been reported.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened?"
+      description: Describe the problem in a clear and understandable way.
+      placeholder: |
+        When I try to open my timetable, the page stays empty...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "How can we reproduce it?"
+      description: Tell us how to trigger the bug step by step.
+      placeholder: |
+        1. Open SCHUHU.
+        2. Navigate to the timetable.
+        3. Click on a lesson.
+        4. The page stops responding.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect to happen?"
+      placeholder: "I expected the lesson details to open."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "What actually happened?"
+      placeholder: "Nothing happens when clicking on the lesson."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "How serious is the bug?"
+      options:
+        - "🟢 Minor – Small inconvenience"
+        - "🟡 Moderate – Feature partially broken"
+        - "🟠 Major – Important feature unusable"
+        - "🔴 Critical – SCHUHU or major functionality unavailable"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Where did you encounter the problem?"
+      options:
+        - Dashboard
+        - Timetable
+        - Homework
+        - Exams
+        - Learning
+        - Notes
+        - Navigation
+        - Login / Authentication
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment"
+      description: Include relevant technical information.
+      placeholder: |
+        Device: Windows PC
+        Browser: Chrome
+        Browser version: 120
+        Screen size: 1920x1080
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "Screenshots or additional information"
+      description: Screenshots, error messages or other useful details.
+      placeholder: "Drag and drop screenshots here..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: "Final check"
+      options:
+        - label: "I checked that this bug hasn't already been reported."
+          required: true
+        - label: "I have not included passwords, personal information or sensitive student data."
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+
+        <div align="center">
+
+        **Thank you for helping SCHUHU! 🦉**
+
+        *Your school day. A little easier.*
+
+        </div>
