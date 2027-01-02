@@ -126,7 +126,6 @@
         </div>
     </nav>
     <div class="container">
-        <img src="../assets/img/branding/schuhu_text.svg" width="250"/>
         <h2>In Arbeit</h2>
         <h3>Hallo <strong id="userFirstName"></strong>!</h3>
         <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="btn-secondary">
